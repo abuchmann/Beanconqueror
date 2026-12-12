@@ -1,0 +1,15 @@
+export default {
+  TITLE: 'RECIPE',
+  ACTIONS: {
+    POPOVER_ACTIONS: 'POPOVER_ACTIONS',
+    DETAIL: 'DETAIL',
+    ADD: 'ADD',
+    ADD_FINISH: 'ADD_FINISH',
+    EDIT: 'EDIT',
+    EDIT_FINISH: 'EDIT_FINISH',
+    DUPLICATE: 'DUPLICATE',
+    DELETE: 'DELETE',
+    ARCHIVE: 'ARCHIVE',
+    BREW: 'BREW',
+  },
+};

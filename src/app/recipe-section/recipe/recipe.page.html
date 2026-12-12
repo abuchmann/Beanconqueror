@@ -1,0 +1,55 @@
+<ion-header>
+  <app-header [title]="'RECIPE_SECTION.NAV_RECIPES' | translate">
+    <ion-menu-button header-slot="start" />
+    <app-header-button header-slot="end" icon="beanconqueror-add" ariaLabel="Add recipe" (clicked)="add()" />
+  </app-header>
+</ion-header>
+
+<ion-content #recipeContent>
+  <ion-segment (ionChange)="segmentChanged()" [(ngModel)]="segment" class="ion-padding-vertical" style="padding-top:0px;">
+    <ion-segment-button value="open">
+      <ion-label>{{"CURRENT" | translate}}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="archiv">
+      <ion-label>{{"TAB_ARCHIVE" | translate}}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+  <ion-searchbar [(ngModel)]="searchText" (ionInput)="searchChanged()" [debounce]="200"
+                 placeholder="{{'SEARCH' | translate}}" class="ion-no-padding-top"></ion-searchbar>
+  @switch (segment) {
+    @case ('open') {
+      @if (openRecipes.length === 0) {
+        <div class="ion-padding ion-text-center">
+          <div>
+            <ion-icon color="inactive" name="book-outline" size="large"></ion-icon>
+          </div>
+          <div class="text-color-inactive ion-margin-top">
+            {{"RECIPE_SECTION.YOU_GOT_NO_RECIPES" | translate}}
+          </div>
+        </div>
+      }
+      <ag-virtual-scroll #openScroll [items]="openRecipes" [height]="'100vh'" [min-row-height]="165">
+        @for (recipe of openScroll.items; track recipe.config.uuid) {
+          <recipe-information-card (recipeAction)="triggerAction()" [recipe]="recipe"></recipe-information-card>
+        }
+      </ag-virtual-scroll>
+    }
+    @case ('archiv') {
+      @if (finishedRecipes.length === 0) {
+        <div class="ion-padding ion-text-center">
+          <div>
+            <ion-icon color="inactive" name="book-outline" size="large"></ion-icon>
+          </div>
+          <div class="text-color-inactive ion-margin-top">
+            {{"RECIPE_SECTION.YOU_GOT_NO_ARCHIVED_RECIPES" | translate}}
+          </div>
+        </div>
+      }
+      <ag-virtual-scroll #archivedScroll [items]="finishedRecipes" [height]="'100vh'" [min-row-height]="165">
+        @for (recipe of archivedScroll.items; track recipe.config.uuid) {
+          <recipe-information-card (recipeAction)="triggerAction()" [recipe]="recipe"></recipe-information-card>
+        }
+      </ag-virtual-scroll>
+    }
+  }
+</ion-content>

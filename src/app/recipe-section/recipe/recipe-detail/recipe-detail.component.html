@@ -1,0 +1,75 @@
+<ion-header>
+  <app-header [title]="data.name">
+    <app-header-dismiss-button header-slot="start" (dismissed)="dismiss()" />
+  </app-header>
+</ion-header>
+<ion-content>
+  <ion-card class="popover" style="display:flex; flex-direction: column;">
+    @for (row of rows; track row.label) {
+      <ion-item>
+        <ion-label>
+          <h2>{{row.label | translate}}:</h2>
+          <h3>{{row.value}}</h3>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-card>
+
+  @if (data.instructions) {
+    <ion-card class="popover">
+      <ion-item lines="none">
+        <ion-label>
+          <h2>{{"RECIPE_SECTION.INSTRUCTIONS" | translate}}:</h2>
+          <pre>{{data.instructions}}</pre>
+        </ion-label>
+      </ion-item>
+    </ion-card>
+  }
+
+  @if (data.note) {
+    <ion-card class="popover">
+      <ion-item lines="none">
+        <ion-label>
+          <h2>{{"NOTES" | translate}}:</h2>
+          <pre>{{data.note}}</pre>
+        </ion-label>
+      </ion-item>
+    </ion-card>
+  }
+
+  <ion-card class="popover">
+    <ion-item>
+      <ion-label>
+        <h2>{{"RECIPE_SECTION.USED_TIMES" | translate}}:</h2>
+        <h3>{{usedTimes}}</h3>
+      </ion-label>
+      @if (usedTimes > 0) {
+        <ion-button (click)="showBrews()" fill="clear" color="accent" slot="end">
+          {{"POPOVER_SHOW_BREWS" | translate}}
+        </ion-button>
+      }
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h2>{{"RECIPE_SECTION.AVERAGE_RATING" | translate}}:</h2>
+        <h3>{{averageRating}}</h3>
+      </ion-label>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-label>
+        <h2>{{"RECIPE_SECTION.LAST_USED" | translate}}:</h2>
+        <h3>{{lastUsed}}</h3>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+</ion-content>
+<ion-footer class="ion-no-border">
+  <ion-row>
+    <ion-col size="6">
+      <ion-button (click)="dismiss()" color="accent" expand="block" fill="outline" tappable>{{"CLOSE" | translate}}</ion-button>
+    </ion-col>
+    <ion-col size="6">
+      <ion-button (click)="edit()" color="accent" expand="block" tappable>{{"EDIT" | translate}}</ion-button>
+    </ion-col>
+  </ion-row>
+</ion-footer>

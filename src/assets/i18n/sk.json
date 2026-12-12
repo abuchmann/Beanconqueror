@@ -1749,5 +1749,39 @@
                 "Drobné opravy a vylepšenia"
             ]
         }
+    },
+    "NAV_RECIPE_SECTION": "Recepty",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Aktivovať sekciu receptov",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Recepty",
+        "RECIPE": "Recept",
+        "YOU_GOT_NO_RECIPES": "Zatiaľ nemáte žiadne recepty",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "Nemáte žiadne archivované recepty",
+        "ADD_RECIPE": "Pridať recept",
+        "EDIT_RECIPE": "Upraviť recept",
+        "CHOOSE_RECIPE": "Vybrať recept",
+        "CHOOSE_RECIPES": "Vybrať recepty",
+        "GENERIC": "Akákoľvek káva",
+        "GENERIC_HINT": "Nechajte kávu prázdnu, aby ste recept mohli použiť s akoukoľvek kávou.",
+        "FAVOURITE": "Obľúbený",
+        "ADD_FAVOURITE": "Pridať do obľúbených",
+        "REMOVE_FAVOURITE": "Odstrániť z obľúbených",
+        "DUPLICATE": "Duplikovať",
+        "COPY_SUFFIX": "(kópia)",
+        "INSTRUCTIONS": "Postup",
+        "USED_TIMES": "Použité",
+        "AVERAGE_RATING": "Priemerné hodnotenie",
+        "LAST_USED": "Naposledy použité",
+        "DOSE_YIELD": "Dávka → výťažok",
+        "DELETE_QUESTION": "Odstrániť tento recept? Prípravy s ním si zachovajú svoje hodnoty.",
+        "TOAST_ADDED": "Recept pridaný",
+        "TOAST_EDITED": "Recept uložený",
+        "TOAST_DELETED": "Recept odstránený",
+        "TOAST_ARCHIVED": "Recept archivovaný",
+        "TOAST_RESTORED": "Recept obnovený",
+        "PLACE_HOLDER": {
+            "NAME": "napr. V60 na každý deň",
+            "INSTRUCTIONS": "napr. Bloom s 50 g na 45 s, potom naliať do 250 g v dvoch dávkach"
+        }
     }
 }

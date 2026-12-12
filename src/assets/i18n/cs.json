@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "Při každém spuštění vaření se přednastaví cílová hmotnost. Tuto hodnotu lze u každého vaření individuálně změnit. Chcete-li tuto funkci deaktivovat, nastavte hodnotu na 0.",
         "PREDICTIVE_MODE": "Prediktivní zastavení (učí se z každého vaření)",
         "PREDICTIVE_MODE_TOOLTIP": "Místo toho, aby aplikace dávkovala přesně cílovou hmotnost, spouští dávkování o něco dříve, aby kompenzovala prosakování. Časový předstih se automaticky učí na základě jednotlivých dávek – při nastavení 36 g je první dávka 38 g, další ~37 g, až se hodnota ustálí na 36 g."
+    },
+    "NAV_RECIPE_SECTION": "Recepty",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Aktivovat sekci receptů",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Recepty",
+        "RECIPE": "Recept",
+        "YOU_GOT_NO_RECIPES": "Zatím nemáte žádné recepty",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "Nemáte žádné archivované recepty",
+        "ADD_RECIPE": "Přidat recept",
+        "EDIT_RECIPE": "Upravit recept",
+        "CHOOSE_RECIPE": "Vybrat recept",
+        "CHOOSE_RECIPES": "Vybrat recepty",
+        "GENERIC": "Jakákoli káva",
+        "GENERIC_HINT": "Nechte kávu prázdnou, abyste recept mohli použít s jakoukoli kávou.",
+        "FAVOURITE": "Oblíbený",
+        "ADD_FAVOURITE": "Přidat do oblíbených",
+        "REMOVE_FAVOURITE": "Odebrat z oblíbených",
+        "DUPLICATE": "Duplikovat",
+        "COPY_SUFFIX": "(kopie)",
+        "INSTRUCTIONS": "Postup",
+        "USED_TIMES": "Použito",
+        "AVERAGE_RATING": "Průměrné hodnocení",
+        "LAST_USED": "Naposledy použito",
+        "DOSE_YIELD": "Dávka → výtěžek",
+        "DELETE_QUESTION": "Smazat tento recept? Přípravy s ním zůstanou zachovány.",
+        "TOAST_ADDED": "Recept přidán",
+        "TOAST_EDITED": "Recept uložen",
+        "TOAST_DELETED": "Recept smazán",
+        "TOAST_ARCHIVED": "Recept archivován",
+        "TOAST_RESTORED": "Recept obnoven",
+        "PLACE_HOLDER": {
+            "NAME": "např. V60 na každý den",
+            "INSTRUCTIONS": "např. Bloom s 50 g na 45 s, pak nalít do 250 g ve dvou dávkách"
+        }
     }
 }

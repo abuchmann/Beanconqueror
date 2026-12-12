@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "Fija el peso objetivo cada vez que inicias una preparación. Aun así, puedes modificarlo en cada preparación. Establece el valor en 0 para desactivarlo.",
         "PREDICTIVE_MODE": "Parada predictiva (aprende en cada preparación)",
         "PREDICTIVE_MODE_TOOLTIP": "En lugar deparar la extracción exactamente en el peso objetivo, la aplicación estima parar ligeramente antes para compensar el goteo. El tiempo de anticipación se aprende automáticamente a lo largo de los disparos: si se establece en 36 g, el primer disparo lanza 38 g, el siguiente unos 37 g, y así sucesivamente hasta finalmente conseguir los 36 g."
+    },
+    "NAV_RECIPE_SECTION": "Recetas",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Activar sección de recetas",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Recetas",
+        "RECIPE": "Receta",
+        "YOU_GOT_NO_RECIPES": "Aún no tienes recetas",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "No tienes recetas archivadas",
+        "ADD_RECIPE": "Añadir receta",
+        "EDIT_RECIPE": "Editar receta",
+        "CHOOSE_RECIPE": "Elegir receta",
+        "CHOOSE_RECIPES": "Elegir recetas",
+        "GENERIC": "Cualquier café",
+        "GENERIC_HINT": "Deja el café vacío para usar esta receta con cualquier café.",
+        "FAVOURITE": "Favorita",
+        "ADD_FAVOURITE": "Añadir a favoritos",
+        "REMOVE_FAVOURITE": "Quitar de favoritos",
+        "DUPLICATE": "Duplicar",
+        "COPY_SUFFIX": "(copia)",
+        "INSTRUCTIONS": "Instrucciones",
+        "USED_TIMES": "Usada",
+        "AVERAGE_RATING": "Valoración media",
+        "LAST_USED": "Último uso",
+        "DOSE_YIELD": "Dosis → rendimiento",
+        "DELETE_QUESTION": "¿Eliminar esta receta? Las preparaciones hechas con ella conservan sus valores.",
+        "TOAST_ADDED": "Receta añadida",
+        "TOAST_EDITED": "Receta guardada",
+        "TOAST_DELETED": "Receta eliminada",
+        "TOAST_ARCHIVED": "Receta archivada",
+        "TOAST_RESTORED": "Receta restaurada",
+        "PLACE_HOLDER": {
+            "NAME": "p. ej. V60 diario",
+            "INSTRUCTIONS": "p. ej. Bloom con 50 g durante 45 s, luego verter hasta 250 g en dos vertidos"
+        }
     }
 }

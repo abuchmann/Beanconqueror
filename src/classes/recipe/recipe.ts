@@ -25,7 +25,7 @@ export class Recipe implements IRecipe {
   public bean: string;
   public mill: string;
   public water: string;
-  public method_of_preparation_tools: Array<string>;
+  public method_of_preparation_tools: string[];
 
   public grind_size: string;
   public grind_weight: number;
@@ -140,7 +140,7 @@ export class Recipe implements IRecipe {
       brewQuantity = this.brew_beverage_quantity;
     }
 
-    let ratio: string = '1 / ';
+    let ratio = '1 / ';
     if (brewQuantity > 0 && grindWeight > 0) {
       ratio += (brewQuantity / grindWeight).toFixed(2);
     } else {

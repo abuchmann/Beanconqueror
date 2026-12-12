@@ -43,6 +43,11 @@ export const routes: Routes = withAppReadyResolver([
     loadChildren: () => import('./water-section/water-section.routes'),
   },
   {
+    path: 'recipe-section',
+    loadComponent: () => import('./recipe-section/recipe-section.page'),
+    loadChildren: () => import('./recipe-section/recipe-section.routes'),
+  },
+  {
     path: 'info',
     loadChildren: () => import('./info/info.routes'),
   },

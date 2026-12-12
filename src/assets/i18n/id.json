@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "Mengisi otomatis target bobot setiap kali Anda memulai seduhan. Anda tetap bisa mengubahnya di setiap seduhan. Atur ke 0 untuk menonaktifkan.",
         "PREDICTIVE_MODE": "Penghentian Prediktif (belajar dari setiap seduhan)",
         "PREDICTIVE_MODE_TOOLTIP": "Alih-alih menghentikan ekstraksi tepat di target bobot, aplikasi akan menghentikannya sedikit lebih awal untuk memperhitungkan sisa tetesan kopi. Waktu jeda (lead time) ini dipelajari secara otomatis dari setiap seduhan — jika diatur ke 36g, seduhan pertama menghasilkan 38g, seduhan berikutnya ~37g, hingga akhirnya stabil di 36g."
+    },
+    "NAV_RECIPE_SECTION": "Resep",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Aktifkan bagian resep",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Resep",
+        "RECIPE": "Resep",
+        "YOU_GOT_NO_RECIPES": "Kamu belum punya resep",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "Kamu tidak punya resep yang diarsipkan",
+        "ADD_RECIPE": "Tambah resep",
+        "EDIT_RECIPE": "Ubah resep",
+        "CHOOSE_RECIPE": "Pilih resep",
+        "CHOOSE_RECIPES": "Pilih resep",
+        "GENERIC": "Biji apa saja",
+        "GENERIC_HINT": "Kosongkan biji untuk memakai resep ini dengan biji apa pun.",
+        "FAVOURITE": "Favorit",
+        "ADD_FAVOURITE": "Tambahkan ke favorit",
+        "REMOVE_FAVOURITE": "Hapus dari favorit",
+        "DUPLICATE": "Duplikat",
+        "COPY_SUFFIX": "(salinan)",
+        "INSTRUCTIONS": "Petunjuk",
+        "USED_TIMES": "Dipakai",
+        "AVERAGE_RATING": "Rata-rata nilai",
+        "LAST_USED": "Terakhir dipakai",
+        "DOSE_YIELD": "Dosis → hasil",
+        "DELETE_QUESTION": "Hapus resep ini? Seduhan yang dibuat dengannya tetap menyimpan nilainya.",
+        "TOAST_ADDED": "Resep ditambahkan",
+        "TOAST_EDITED": "Resep disimpan",
+        "TOAST_DELETED": "Resep dihapus",
+        "TOAST_ARCHIVED": "Resep diarsipkan",
+        "TOAST_RESTORED": "Resep dipulihkan",
+        "PLACE_HOLDER": {
+            "NAME": "mis. V60 harian",
+            "INSTRUCTIONS": "mis. Bloom 50 g selama 45 dtk, lalu tuang hingga 250 g dalam dua kali"
+        }
     }
 }

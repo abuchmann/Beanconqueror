@@ -545,6 +545,11 @@ export class UIExcel {
     if (waterEnabled) {
       header.push(this.translate.instant('BREW_DATA_WATER'));
     }
+    const recipeEnabled: boolean =
+      this.uiSettingsStorage.getSettings().show_recipe_section;
+    if (recipeEnabled) {
+      header.push(this.translate.instant('RECIPE_SECTION.RECIPE'));
+    }
 
     const millisecondsEnabled: boolean =
       this.uiSettingsStorage.getSettings().brew_milliseconds;
@@ -627,6 +632,9 @@ export class UIExcel {
           waterName = brew.getWater().name;
         }
         entry.push(waterName);
+      }
+      if (recipeEnabled) {
+        entry.push(brew.getRecipe()?.name ?? '');
       }
 
       wsData.push(entry);

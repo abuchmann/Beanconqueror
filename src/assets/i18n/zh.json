@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "每次开始冲泡时都会预先填充目标重量。您仍然可以在每次冲泡时手动调整。设置为 0 可禁用此功能。",
         "PREDICTIVE_MODE": "预测性停止（从每次冲泡中学习）",
         "PREDICTIVE_MODE_TOOLTIP": "这款应用不会精确控制咖啡粉的重量，而是会提前一点进行萃取，以补偿滴漏。萃取提前量会根据每次萃取的咖啡粉量自动调整——例如，设定目标重量为 36 克，第一次萃取量为 38 克，第二次约为 37 克，最终稳定在 36 克。"
+    },
+    "NAV_RECIPE_SECTION": "配方",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "激活配方部分",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "配方",
+        "RECIPE": "配方",
+        "YOU_GOT_NO_RECIPES": "你还没有任何配方",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "你没有已归档的配方",
+        "ADD_RECIPE": "添加配方",
+        "EDIT_RECIPE": "编辑配方",
+        "CHOOSE_RECIPE": "选择配方",
+        "CHOOSE_RECIPES": "选择配方",
+        "GENERIC": "任意咖啡豆",
+        "GENERIC_HINT": "不选择咖啡豆即可将此配方用于任意咖啡豆。",
+        "FAVOURITE": "收藏",
+        "ADD_FAVOURITE": "添加到收藏",
+        "REMOVE_FAVOURITE": "从收藏中移除",
+        "DUPLICATE": "复制",
+        "COPY_SUFFIX": "（副本）",
+        "INSTRUCTIONS": "说明",
+        "USED_TIMES": "使用次数",
+        "AVERAGE_RATING": "平均评分",
+        "LAST_USED": "上次使用",
+        "DOSE_YIELD": "粉量 → 萃取量",
+        "DELETE_QUESTION": "删除此配方？使用它制作的冲煮记录会保留其数值。",
+        "TOAST_ADDED": "配方已添加",
+        "TOAST_EDITED": "配方已保存",
+        "TOAST_DELETED": "配方已删除",
+        "TOAST_ARCHIVED": "配方已归档",
+        "TOAST_RESTORED": "配方已恢复",
+        "PLACE_HOLDER": {
+            "NAME": "例如：日常 V60",
+            "INSTRUCTIONS": "例如：用 50 克闷蒸 45 秒，然后分两次注水至 250 克"
+        }
     }
 }

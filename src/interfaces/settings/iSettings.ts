@@ -96,6 +96,7 @@ export interface ISettings {
   show_water_section: boolean;
   show_cupping_section: boolean;
   show_graph_section: boolean;
+  show_recipe_section: boolean;
   use_numeric_keyboard_for_grind_size: boolean;
 
   brew_filter: {

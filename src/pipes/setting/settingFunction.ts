@@ -23,6 +23,8 @@ export class SettingFunction implements PipeTransform {
           return value.show_water_section;
         case SETTING_FUNCTION_PIPE_ENUM.SHOW_GRAPH_SECTION:
           return value.show_graph_section;
+        case SETTING_FUNCTION_PIPE_ENUM.SHOW_RECIPE_SECTION:
+          return value.show_recipe_section;
       }
     } catch (ex) {}
   }

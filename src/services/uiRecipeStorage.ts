@@ -12,7 +12,7 @@ export class UIRecipeStorage extends StorageClass {
    */
   public static instance: UIRecipeStorage;
 
-  private recipes: Array<Recipe> = [];
+  private recipes: Recipe[] = [];
 
   public static getInstance(): UIRecipeStorage {
     if (UIRecipeStorage.instance) {
@@ -38,9 +38,9 @@ export class UIRecipeStorage extends StorageClass {
     await super.__initializeStorage();
   }
 
-  public getAllEntries(): Array<Recipe> {
+  public getAllEntries(): Recipe[] {
     if (this.recipes.length <= 0) {
-      const entries: Array<any> = super.getAllEntries();
+      const entries: any[] = super.getAllEntries();
       for (const recipe of entries) {
         const recipeObj: Recipe = new Recipe();
         recipeObj.initializeByObject(recipe);

@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "Her demleme başladığında hedef ağırlığı otomatik olarak doldurur. İsterseniz her demlemede bunu geçersiz kılabilirsiniz (değiştirebilirsiniz). Devre dışı bırakmak için 0 yapın.",
         "PREDICTIVE_MODE": "Tahmini Durdurma (her demlemeden öğrenir)",
         "PREDICTIVE_MODE_TOOLTIP": "Uygulama, tam hedef ağırlığa ulaşıldığında durmak yerine, akış sonrasında damlamaya devam eden kahveyi hesaba katarak biraz daha erken durdurma yapar. Bu ön süreli durdurma her shot'ta otomatik olarak öğrenilir: Örneğin 36g ayarlanır; ilk shot 38g, sonrakiler ~37g verir ve zamanla tam 36g'a oturur."
+    },
+    "NAV_RECIPE_SECTION": "Tarifler",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Tarif bölümünü etkinleştir",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Tarifler",
+        "RECIPE": "Tarif",
+        "YOU_GOT_NO_RECIPES": "Henüz hiç tarifin yok",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "Arşivlenmiş tarifin yok",
+        "ADD_RECIPE": "Tarif ekle",
+        "EDIT_RECIPE": "Tarifi düzenle",
+        "CHOOSE_RECIPE": "Tarif seç",
+        "CHOOSE_RECIPES": "Tarifleri seç",
+        "GENERIC": "Herhangi bir çekirdek",
+        "GENERIC_HINT": "Bu tarifi her çekirdekle kullanmak için çekirdeği boş bırak.",
+        "FAVOURITE": "Favori",
+        "ADD_FAVOURITE": "Favorilere ekle",
+        "REMOVE_FAVOURITE": "Favorilerden çıkar",
+        "DUPLICATE": "Çoğalt",
+        "COPY_SUFFIX": "(kopya)",
+        "INSTRUCTIONS": "Talimatlar",
+        "USED_TIMES": "Kullanıldı",
+        "AVERAGE_RATING": "Ortalama puan",
+        "LAST_USED": "Son kullanım",
+        "DOSE_YIELD": "Doz → verim",
+        "DELETE_QUESTION": "Bu tarif silinsin mi? Bu tarifle yapılan demlemeler değerlerini korur.",
+        "TOAST_ADDED": "Tarif eklendi",
+        "TOAST_EDITED": "Tarif kaydedildi",
+        "TOAST_DELETED": "Tarif silindi",
+        "TOAST_ARCHIVED": "Tarif arşivlendi",
+        "TOAST_RESTORED": "Tarif geri yüklendi",
+        "PLACE_HOLDER": {
+            "NAME": "örn. Günlük V60",
+            "INSTRUCTIONS": "örn. 50 g ile 45 sn bloom, ardından iki dökümde 250 g'a tamamla"
+        }
     }
 }

@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "Prérégle le poids cible à chaque fois que vous lancez une infusion. Vous pouvez toujours le modifier manuellement pour chaque infusion. Réglez-le sur 0 pour désactiver cette fonction.",
         "PREDICTIVE_MODE": "Arrêt intelligent (s'améliore à chaque infusion)",
         "PREDICTIVE_MODE_TOOLTIP": "Au lieu de se déclencher exactement au poids cible, l'application déclenche légèrement plus tôt afin de compenser les premières gouttes. Le décalage est déterminé automatiquement au fil des shots : si l'on règle 36 g, le premier shot délivre 38 g, le suivant environ 37 g, puis les valeurs convergent vers 36 g."
+    },
+    "NAV_RECIPE_SECTION": "Recettes",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Activer la section recettes",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Recettes",
+        "RECIPE": "Recette",
+        "YOU_GOT_NO_RECIPES": "Vous n'avez pas encore de recettes",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "Vous n'avez aucune recette archivée",
+        "ADD_RECIPE": "Ajouter une recette",
+        "EDIT_RECIPE": "Modifier la recette",
+        "CHOOSE_RECIPE": "Choisir une recette",
+        "CHOOSE_RECIPES": "Choisir des recettes",
+        "GENERIC": "N'importe quel café",
+        "GENERIC_HINT": "Laissez le café vide pour utiliser cette recette avec n'importe quel café.",
+        "FAVOURITE": "Favori",
+        "ADD_FAVOURITE": "Ajouter aux favoris",
+        "REMOVE_FAVOURITE": "Retirer des favoris",
+        "DUPLICATE": "Dupliquer",
+        "COPY_SUFFIX": "(copie)",
+        "INSTRUCTIONS": "Instructions",
+        "USED_TIMES": "Utilisée",
+        "AVERAGE_RATING": "Note moyenne",
+        "LAST_USED": "Dernière utilisation",
+        "DOSE_YIELD": "Dose → rendement",
+        "DELETE_QUESTION": "Supprimer cette recette ? Les infusions réalisées avec elle conservent leurs valeurs.",
+        "TOAST_ADDED": "Recette ajoutée",
+        "TOAST_EDITED": "Recette enregistrée",
+        "TOAST_DELETED": "Recette supprimée",
+        "TOAST_ARCHIVED": "Recette archivée",
+        "TOAST_RESTORED": "Recette restaurée",
+        "PLACE_HOLDER": {
+            "NAME": "ex. V60 quotidien",
+            "INSTRUCTIONS": "ex. Bloom avec 50 g pendant 45 s, puis verser jusqu'à 250 g en deux versements"
+        }
     }
 }

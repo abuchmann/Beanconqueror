@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "Das Zielgewicht wird bei jedem Brühvorgang voreingestellt. Du kannst dieses jedoch für jeden Brühvorgang einzeln anpassen. Setze den Wert auf 0, um die Funktion zu deaktivieren.",
         "PREDICTIVE_MODE": "Vorausschauender Stopp (lernt aus jedem Brühvorgang)",
         "PREDICTIVE_MODE_TOOLTIP": "Anstatt exakt beim Zielgewicht auszulösen, feuert die App etwas früher, um den Nachlauf auszugleichen. Die Vorlaufzeit wird automatisch über die Brühungen hinweg gelernt – eingestellt auf 36 g, liefert der erste Schuss z.B. 38 g, der nächste Schuss etwa 37 g, bis sich das Gewicht auf 36 g einpendelt hat."
+    },
+    "NAV_RECIPE_SECTION": "Rezepte",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Rezeptbereich aktivieren",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Rezepte",
+        "RECIPE": "Rezept",
+        "YOU_GOT_NO_RECIPES": "Du hast noch keine Rezepte",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "Du hast keine archivierten Rezepte",
+        "ADD_RECIPE": "Rezept hinzufügen",
+        "EDIT_RECIPE": "Rezept bearbeiten",
+        "CHOOSE_RECIPE": "Rezept auswählen",
+        "CHOOSE_RECIPES": "Rezepte auswählen",
+        "GENERIC": "Beliebige Bohne",
+        "GENERIC_HINT": "Lass die Bohne leer, um dieses Rezept mit jeder Bohne zu verwenden.",
+        "FAVOURITE": "Favorit",
+        "ADD_FAVOURITE": "Zu Favoriten hinzufügen",
+        "REMOVE_FAVOURITE": "Aus Favoriten entfernen",
+        "DUPLICATE": "Duplizieren",
+        "COPY_SUFFIX": "(Kopie)",
+        "INSTRUCTIONS": "Anleitung",
+        "USED_TIMES": "Verwendet",
+        "AVERAGE_RATING": "Durchschnittliche Bewertung",
+        "LAST_USED": "Zuletzt verwendet",
+        "DOSE_YIELD": "Dosis → Ertrag",
+        "DELETE_QUESTION": "Dieses Rezept löschen? Damit erstellte Brühungen behalten ihre Werte.",
+        "TOAST_ADDED": "Rezept hinzugefügt",
+        "TOAST_EDITED": "Rezept gespeichert",
+        "TOAST_DELETED": "Rezept gelöscht",
+        "TOAST_ARCHIVED": "Rezept archiviert",
+        "TOAST_RESTORED": "Rezept wiederhergestellt",
+        "PLACE_HOLDER": {
+            "NAME": "z. B. V60 Alltag",
+            "INSTRUCTIONS": "z. B. 45 s mit 50 g blühen lassen, dann in zwei Aufgüssen auf 250 g"
+        }
     }
 }

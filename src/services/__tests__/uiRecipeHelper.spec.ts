@@ -42,7 +42,92 @@ describe('UIRecipeHelper', () => {
     helper = Object.create(UIRecipeHelper.prototype);
     (helper as any).uiBrewStorage = mockBrewStorage;
     (helper as any).uiRecipeStorage = mockRecipeStorage;
+    (helper as any).uiHelper = {
+      cloneData: (v: unknown) => JSON.parse(JSON.stringify(v)),
+    };
+    (helper as any).translate = {
+      instant: (key: string) =>
+        key === 'RECIPE_SECTION.COPY_SUFFIX' ? '(copy)' : key,
+    };
     (helper as any).allStoredBrews = [];
+  });
+
+  describe('createDuplicate', () => {
+    it('should copy parameters but reset identity, archive and favourite', () => {
+      // Arrange
+      const original = recipe('r-1', 'Espresso', {
+        favourite: true,
+        finished: true,
+        grind_weight: 18,
+        method_of_preparation_tools: ['tool-1'],
+      });
+      original.config.unix_timestamp = 123;
+
+      // Act
+      const copy = helper.createDuplicate(original);
+
+      // Assert
+      expect(copy instanceof Recipe).toBe(true);
+      expect(copy.name).toBe('Espresso (copy)');
+      expect(copy.config.uuid).toBe('');
+      expect(copy.config.unix_timestamp).toBe(0);
+      expect(copy.favourite).toBe(false);
+      expect(copy.finished).toBe(false);
+      expect(copy.grind_weight).toBe(18);
+      expect(copy.method_of_preparation_tools).toEqual(['tool-1']);
+      expect(copy.method_of_preparation_tools).not.toBe(
+        original.method_of_preparation_tools,
+      );
+    });
+  });
+
+  describe('formatSeconds', () => {
+    it('should format as m:ss', () => {
+      expect(helper.formatSeconds(0)).toBe('-');
+      expect(helper.formatSeconds(7)).toBe('0:07');
+      expect(helper.formatSeconds(65)).toBe('1:05');
+      expect(helper.formatSeconds(180)).toBe('3:00');
+    });
+  });
+
+  describe('formatYield', () => {
+    it('should use water amount for non-espresso preparations', () => {
+      // Arrange
+      const r = recipe('r-1', 'V60', {
+        brew_quantity: 250,
+        brew_quantity_type: 'GR' as any,
+      });
+      spyOn(r, 'getPreparation').and.returnValue({
+        style_type: 'POUR OVER',
+      } as any);
+
+      // Act & Assert
+      expect(helper.formatYield(r)).toBe('250 gr');
+    });
+
+    it('should use beverage quantity for espresso', () => {
+      // Arrange
+      const r = recipe('r-1', 'Espresso', {
+        brew_quantity: 0,
+        brew_beverage_quantity: 36,
+        brew_beverage_quantity_type: 'ML' as any,
+      });
+      spyOn(r, 'getPreparation').and.returnValue({
+        style_type: 'ESPRESSO',
+      } as any);
+
+      // Act & Assert
+      expect(helper.formatYield(r)).toBe('36 ml');
+    });
+
+    it('should return a dash when not set', () => {
+      // Arrange
+      const r = recipe('r-1', 'Empty');
+      spyOn(r, 'getPreparation').and.returnValue(undefined);
+
+      // Act & Assert
+      expect(helper.formatYield(r)).toBe('-');
+    });
   });
 
   describe('getAllBrewsForThisRecipe', () => {

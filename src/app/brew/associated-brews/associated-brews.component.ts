@@ -30,6 +30,7 @@ import { UIBeanHelper } from '../../../services/uiBeanHelper';
 import { UIBrewHelper } from '../../../services/uiBrewHelper';
 import { UIMillHelper } from '../../../services/uiMillHelper';
 import { UIPreparationHelper } from '../../../services/uiPreparationHelper';
+import { UIRecipeHelper } from '../../../services/uiRecipeHelper';
 import { UIWaterHelper } from '../../../services/uiWaterHelper';
 
 @Component({
@@ -56,6 +57,7 @@ export class AssociatedBrewsComponent {
   private readonly uiMillHelper = inject(UIMillHelper);
   private readonly uiAlert = inject(UIAlert);
   private readonly uiWaterHelper = inject(UIWaterHelper);
+  private readonly uiRecipeHelper = inject(UIRecipeHelper);
 
   public static readonly COMPONENT_ID = 'associated-brews';
   public data: Bean = new Bean();
@@ -133,6 +135,8 @@ export class AssociatedBrewsComponent {
       relatedBrews = this.uiMillHelper.getAllBrewsForThisMill(this.uuid);
     } else if (this.type === 'water') {
       relatedBrews = this.uiWaterHelper.getAllBrewsForThisWater(this.uuid);
+    } else if (this.type === 'recipe') {
+      relatedBrews = this.uiRecipeHelper.getAllBrewsForThisRecipe(this.uuid);
     } else {
       relatedBrews = this.uiBeanHelper.getAllBrewsForThisBean(this.uuid);
     }

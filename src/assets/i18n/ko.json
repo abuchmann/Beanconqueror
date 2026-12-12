@@ -1749,5 +1749,39 @@
                 ""
             ]
         }
+    },
+    "NAV_RECIPE_SECTION": "레시피",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "레시피 섹션 활성화",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "레시피",
+        "RECIPE": "레시피",
+        "YOU_GOT_NO_RECIPES": "아직 레시피가 없습니다",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "보관된 레시피가 없습니다",
+        "ADD_RECIPE": "레시피 추가",
+        "EDIT_RECIPE": "레시피 편집",
+        "CHOOSE_RECIPE": "레시피 선택",
+        "CHOOSE_RECIPES": "레시피 선택",
+        "GENERIC": "모든 원두",
+        "GENERIC_HINT": "원두를 비워 두면 이 레시피를 모든 원두에 사용할 수 있습니다.",
+        "FAVOURITE": "즐겨찾기",
+        "ADD_FAVOURITE": "즐겨찾기에 추가",
+        "REMOVE_FAVOURITE": "즐겨찾기에서 제거",
+        "DUPLICATE": "복제",
+        "COPY_SUFFIX": "(사본)",
+        "INSTRUCTIONS": "안내",
+        "USED_TIMES": "사용 횟수",
+        "AVERAGE_RATING": "평균 평점",
+        "LAST_USED": "마지막 사용",
+        "DOSE_YIELD": "투입량 → 추출량",
+        "DELETE_QUESTION": "이 레시피를 삭제할까요? 이 레시피로 만든 추출 기록은 값을 유지합니다.",
+        "TOAST_ADDED": "레시피가 추가되었습니다",
+        "TOAST_EDITED": "레시피가 저장되었습니다",
+        "TOAST_DELETED": "레시피가 삭제되었습니다",
+        "TOAST_ARCHIVED": "레시피가 보관되었습니다",
+        "TOAST_RESTORED": "레시피가 복원되었습니다",
+        "PLACE_HOLDER": {
+            "NAME": "예: 매일 마시는 V60",
+            "INSTRUCTIONS": "예: 50g으로 45초 뜸 들인 후 두 번에 나눠 250g까지 붓기"
+        }
     }
 }

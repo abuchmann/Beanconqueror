@@ -1749,5 +1749,39 @@
                 ""
             ]
         }
+    },
+    "NAV_RECIPE_SECTION": "Рецепты",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Включить раздел рецептов",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Рецепты",
+        "RECIPE": "Рецепт",
+        "YOU_GOT_NO_RECIPES": "У вас пока нет рецептов",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "У вас нет архивных рецептов",
+        "ADD_RECIPE": "Добавить рецепт",
+        "EDIT_RECIPE": "Изменить рецепт",
+        "CHOOSE_RECIPE": "Выбрать рецепт",
+        "CHOOSE_RECIPES": "Выбрать рецепты",
+        "GENERIC": "Любое зерно",
+        "GENERIC_HINT": "Оставьте зерно пустым, чтобы использовать рецепт с любым зерном.",
+        "FAVOURITE": "Избранное",
+        "ADD_FAVOURITE": "Добавить в избранное",
+        "REMOVE_FAVOURITE": "Удалить из избранного",
+        "DUPLICATE": "Дублировать",
+        "COPY_SUFFIX": "(копия)",
+        "INSTRUCTIONS": "Инструкции",
+        "USED_TIMES": "Использован",
+        "AVERAGE_RATING": "Средняя оценка",
+        "LAST_USED": "Последнее использование",
+        "DOSE_YIELD": "Доза → выход",
+        "DELETE_QUESTION": "Удалить этот рецепт? Заварки, сделанные по нему, сохранят свои значения.",
+        "TOAST_ADDED": "Рецепт добавлен",
+        "TOAST_EDITED": "Рецепт сохранён",
+        "TOAST_DELETED": "Рецепт удалён",
+        "TOAST_ARCHIVED": "Рецепт архивирован",
+        "TOAST_RESTORED": "Рецепт восстановлен",
+        "PLACE_HOLDER": {
+            "NAME": "напр. V60 на каждый день",
+            "INSTRUCTIONS": "напр. Блум 50 г на 45 с, затем долить до 250 г в два пролива"
+        }
     }
 }

@@ -199,6 +199,11 @@ export class AppComponent implements AfterViewInit {
       url: '/graph-section',
       active: false,
     },
+    recipe_section: {
+      title: 'NAV_RECIPE_SECTION',
+      url: '/recipe-section',
+      active: false,
+    },
     baristamode: {
       title: 'NAV_BARISTAMODE_SECTION',
       url: '/baristamode',
@@ -308,6 +313,7 @@ export class AppComponent implements AfterViewInit {
 
   public uiGraphSectionVisible: boolean = false;
   public uiWaterSectionVisible: boolean = false;
+  public uiRecipeSectionVisible: boolean = false;
   public uiRoastingSectionVisible: boolean = false;
 
   constructor() {
@@ -751,6 +757,7 @@ export class AppComponent implements AfterViewInit {
     const settings = this.uiSettingsStorage.getSettings();
     this.uiGraphSectionVisible = settings.show_graph_section;
     this.uiWaterSectionVisible = settings.show_water_section;
+    this.uiRecipeSectionVisible = settings.show_recipe_section;
     this.uiRoastingSectionVisible = settings.show_roasting_section;
   }
 

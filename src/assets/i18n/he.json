@@ -1749,5 +1749,39 @@
                 ""
             ]
         }
+    },
+    "NAV_RECIPE_SECTION": "מתכונים",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "הפעלת מקטע מתכונים",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "מתכונים",
+        "RECIPE": "מתכון",
+        "YOU_GOT_NO_RECIPES": "אין לך עדיין מתכונים",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "אין לך מתכונים בארכיון",
+        "ADD_RECIPE": "הוספת מתכון",
+        "EDIT_RECIPE": "עריכת מתכון",
+        "CHOOSE_RECIPE": "בחירת מתכון",
+        "CHOOSE_RECIPES": "בחירת מתכונים",
+        "GENERIC": "כל פול",
+        "GENERIC_HINT": "השאר את הפול ריק כדי להשתמש במתכון הזה עם כל פול.",
+        "FAVOURITE": "מועדף",
+        "ADD_FAVOURITE": "הוספה למועדפים",
+        "REMOVE_FAVOURITE": "הסרה מהמועדפים",
+        "DUPLICATE": "שכפול",
+        "COPY_SUFFIX": "(עותק)",
+        "INSTRUCTIONS": "הוראות",
+        "USED_TIMES": "שימושים",
+        "AVERAGE_RATING": "דירוג ממוצע",
+        "LAST_USED": "שימוש אחרון",
+        "DOSE_YIELD": "מנה ← תפוקה",
+        "DELETE_QUESTION": "למחוק את המתכון? חליטות שנעשו איתו ישמרו על הערכים שלהן.",
+        "TOAST_ADDED": "המתכון נוסף",
+        "TOAST_EDITED": "המתכון נשמר",
+        "TOAST_DELETED": "המתכון נמחק",
+        "TOAST_ARCHIVED": "המתכון הועבר לארכיון",
+        "TOAST_RESTORED": "המתכון שוחזר",
+        "PLACE_HOLDER": {
+            "NAME": "לדוגמה: V60 יומיומי",
+            "INSTRUCTIONS": "לדוגמה: בלום עם 50 גרם למשך 45 שניות, ואז למזוג עד 250 גרם בשתי מזיגות"
+        }
     }
 }

@@ -1749,5 +1749,39 @@
                 ""
             ]
         }
+    },
+    "NAV_RECIPE_SECTION": "الوصفات",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "تفعيل قسم الوصفات",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "الوصفات",
+        "RECIPE": "وصفة",
+        "YOU_GOT_NO_RECIPES": "ليس لديك أي وصفات بعد",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "ليس لديك وصفات مؤرشفة",
+        "ADD_RECIPE": "إضافة وصفة",
+        "EDIT_RECIPE": "تعديل الوصفة",
+        "CHOOSE_RECIPE": "اختر وصفة",
+        "CHOOSE_RECIPES": "اختر وصفات",
+        "GENERIC": "أي حبوب",
+        "GENERIC_HINT": "اترك الحبوب فارغة لاستخدام هذه الوصفة مع أي حبوب.",
+        "FAVOURITE": "مفضلة",
+        "ADD_FAVOURITE": "إضافة إلى المفضلة",
+        "REMOVE_FAVOURITE": "إزالة من المفضلة",
+        "DUPLICATE": "تكرار",
+        "COPY_SUFFIX": "(نسخة)",
+        "INSTRUCTIONS": "التعليمات",
+        "USED_TIMES": "مرات الاستخدام",
+        "AVERAGE_RATING": "متوسط التقييم",
+        "LAST_USED": "آخر استخدام",
+        "DOSE_YIELD": "الجرعة ← الناتج",
+        "DELETE_QUESTION": "حذف هذه الوصفة؟ تحتفظ التحضيرات التي تمت بها بقيمها.",
+        "TOAST_ADDED": "تمت إضافة الوصفة",
+        "TOAST_EDITED": "تم حفظ الوصفة",
+        "TOAST_DELETED": "تم حذف الوصفة",
+        "TOAST_ARCHIVED": "تمت أرشفة الوصفة",
+        "TOAST_RESTORED": "تمت استعادة الوصفة",
+        "PLACE_HOLDER": {
+            "NAME": "مثال: V60 اليومي",
+            "INSTRUCTIONS": "مثال: تفتيح بـ 50 غ لمدة 45 ث، ثم الصب حتى 250 غ على دفعتين"
+        }
     }
 }

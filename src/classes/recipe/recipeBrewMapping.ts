@@ -14,11 +14,11 @@ type RecipeBrewField = keyof IRecipe & keyof IBrew;
  * `companions` are copied along but never count as "set" on their own.
  */
 export interface RecipeBrewFieldGroup {
-  values: Array<RecipeBrewField>;
-  companions?: Array<RecipeBrewField>;
+  values: RecipeBrewField[];
+  companions?: RecipeBrewField[];
 }
 
-export const RECIPE_BREW_FIELD_GROUPS: ReadonlyArray<RecipeBrewFieldGroup> = [
+export const RECIPE_BREW_FIELD_GROUPS: readonly RecipeBrewFieldGroup[] = [
   { values: ['method_of_preparation'] },
   { values: ['bean'] },
   { values: ['mill'] },
@@ -52,7 +52,7 @@ export const RECIPE_BREW_FIELD_GROUPS: ReadonlyArray<RecipeBrewFieldGroup> = [
   { values: ['reference_flow_profile'] },
 ];
 
-export const RECIPE_BREW_FIELDS: ReadonlyArray<RecipeBrewField> =
+export const RECIPE_BREW_FIELDS: readonly RecipeBrewField[] =
   RECIPE_BREW_FIELD_GROUPS.flatMap((g) => [
     ...g.values,
     ...(g.companions ?? []),
@@ -65,9 +65,12 @@ export function isRecipeValueSet(value: unknown): boolean {
   if (Array.isArray(value)) {
     return value.length > 0;
   }
-  if (typeof value === 'object' && 'type' in (value as object)) {
+  if (typeof value === 'object' && 'type' in value) {
     // Reference graph
-    return (value as { type: string }).type !== REFERENCE_GRAPH_TYPE.NONE;
+    return (
+      (value as { type: REFERENCE_GRAPH_TYPE }).type !==
+      REFERENCE_GRAPH_TYPE.NONE
+    );
   }
   return true;
 }
@@ -76,7 +79,7 @@ function cloneValue<T>(value: T): T {
   if (value === undefined || value === null || typeof value !== 'object') {
     return value;
   }
-  return JSON.parse(JSON.stringify(value));
+  return JSON.parse(JSON.stringify(value)) as T;
 }
 
 export interface ApplyRecipeOptions {
@@ -95,10 +98,10 @@ export function applyRecipeToBrew(
   recipe: IRecipe,
   brew: IBrew,
   options: ApplyRecipeOptions = {},
-): Array<RecipeBrewField> {
+): RecipeBrewField[] {
   const includeBean = options.includeBean !== false;
   const includePreparation = options.includePreparation !== false;
-  const written: Array<RecipeBrewField> = [];
+  const written: RecipeBrewField[] = [];
 
   for (const group of RECIPE_BREW_FIELD_GROUPS) {
     if (!includeBean && group.values.includes('bean')) {

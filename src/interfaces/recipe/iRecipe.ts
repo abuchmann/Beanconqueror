@@ -25,7 +25,7 @@ export interface IRecipe {
   /** UUID */
   water: string;
   /** UUIDs */
-  method_of_preparation_tools: Array<string>;
+  method_of_preparation_tools: string[];
 
   grind_size: string;
   grind_weight: number;

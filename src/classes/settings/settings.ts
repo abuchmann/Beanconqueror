@@ -194,6 +194,7 @@ export class Settings implements ISettings {
   public show_water_section: boolean;
   public show_cupping_section: boolean;
   public show_graph_section: boolean;
+  public show_recipe_section: boolean;
 
   public freeze_coffee_beans: boolean;
 
@@ -382,6 +383,7 @@ export class Settings implements ISettings {
     this.show_water_section = false;
     this.show_cupping_section = false;
     this.show_graph_section = false;
+    this.show_recipe_section = false;
 
     this.freeze_coffee_beans = false;
 

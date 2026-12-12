@@ -1749,5 +1749,39 @@
                 "Correccions i millores menors"
             ]
         }
+    },
+    "NAV_RECIPE_SECTION": "Receptes",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Activa la secció de receptes",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Receptes",
+        "RECIPE": "Recepta",
+        "YOU_GOT_NO_RECIPES": "Encara no tens receptes",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "No tens receptes arxivades",
+        "ADD_RECIPE": "Afegeix una recepta",
+        "EDIT_RECIPE": "Edita la recepta",
+        "CHOOSE_RECIPE": "Tria una recepta",
+        "CHOOSE_RECIPES": "Tria receptes",
+        "GENERIC": "Qualsevol cafè",
+        "GENERIC_HINT": "Deixa el cafè buit per utilitzar aquesta recepta amb qualsevol cafè.",
+        "FAVOURITE": "Preferida",
+        "ADD_FAVOURITE": "Afegeix a preferits",
+        "REMOVE_FAVOURITE": "Treu de preferits",
+        "DUPLICATE": "Duplica",
+        "COPY_SUFFIX": "(còpia)",
+        "INSTRUCTIONS": "Instruccions",
+        "USED_TIMES": "Utilitzada",
+        "AVERAGE_RATING": "Valoració mitjana",
+        "LAST_USED": "Últim ús",
+        "DOSE_YIELD": "Dosi → rendiment",
+        "DELETE_QUESTION": "Vols eliminar aquesta recepta? Les preparacions fetes amb ella conserven els seus valors.",
+        "TOAST_ADDED": "Recepta afegida",
+        "TOAST_EDITED": "Recepta desada",
+        "TOAST_DELETED": "Recepta eliminada",
+        "TOAST_ARCHIVED": "Recepta arxivada",
+        "TOAST_RESTORED": "Recepta restaurada",
+        "PLACE_HOLDER": {
+            "NAME": "p. ex. V60 diari",
+            "INSTRUCTIONS": "p. ex. Bloom amb 50 g durant 45 s, després aboca fins a 250 g en dues vegades"
+        }
     }
 }

@@ -453,10 +453,16 @@
           <div class='ion-label'>{{ "PAGE_SETTINGS_SHOW_WATER_SECTION" | translate }}</div>
         </ion-checkbox>
       </ion-item>
-      <ion-item lines="none">
+      <ion-item>
         <ion-checkbox label-placement='start' (ngModelChange)="saveSettings();"
           [(ngModel)]="settings.show_graph_section">
           <div class='ion-label'>{{ "PAGE_SETTINGS_SHOW_GRAPH_SECTION" | translate }}</div>
+        </ion-checkbox>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-checkbox label-placement='start' (ngModelChange)="saveSettings();"
+          [(ngModel)]="settings.show_recipe_section">
+          <div class='ion-label'>{{ "PAGE_SETTINGS_SHOW_RECIPE_SECTION" | translate }}</div>
         </ion-checkbox>
       </ion-item>
 

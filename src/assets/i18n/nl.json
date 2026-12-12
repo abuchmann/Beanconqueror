@@ -1902,5 +1902,39 @@
         "DEFAULT_TARGET_WEIGHT_TOOLTIP": "Vult het doelgewicht automatisch in bij elke nieuwe bereiding. Je kunt het per bereiding nog aanpassen. Zet op 0 om uit te schakelen.",
         "PREDICTIVE_MODE": "Voorspellende stop (leert van elke zetbeurt)",
         "PREDICTIVE_MODE_TOOLTIP": "In plaats van precies bij het doelgewicht te stoppen, stuurt de app het signaal iets eerder om te compenseren voor wat er nog nadruppelt. Hoeveel eerder, leert de app vanzelf per shot: stel je 36 g in, dan levert het eerste shot 38 g, het volgende ~37 g, en zo kom je steeds dichter bij 36 g."
+    },
+    "NAV_RECIPE_SECTION": "Recepten",
+    "PAGE_SETTINGS_SHOW_RECIPE_SECTION": "Receptensectie activeren",
+    "RECIPE_SECTION": {
+        "NAV_RECIPES": "Recepten",
+        "RECIPE": "Recept",
+        "YOU_GOT_NO_RECIPES": "Je hebt nog geen recepten",
+        "YOU_GOT_NO_ARCHIVED_RECIPES": "Je hebt geen gearchiveerde recepten",
+        "ADD_RECIPE": "Recept toevoegen",
+        "EDIT_RECIPE": "Recept bewerken",
+        "CHOOSE_RECIPE": "Recept kiezen",
+        "CHOOSE_RECIPES": "Recepten kiezen",
+        "GENERIC": "Elke boon",
+        "GENERIC_HINT": "Laat de boon leeg om dit recept met elke boon te gebruiken.",
+        "FAVOURITE": "Favoriet",
+        "ADD_FAVOURITE": "Toevoegen aan favorieten",
+        "REMOVE_FAVOURITE": "Verwijderen uit favorieten",
+        "DUPLICATE": "Dupliceren",
+        "COPY_SUFFIX": "(kopie)",
+        "INSTRUCTIONS": "Instructies",
+        "USED_TIMES": "Gebruikt",
+        "AVERAGE_RATING": "Gemiddelde beoordeling",
+        "LAST_USED": "Laatst gebruikt",
+        "DOSE_YIELD": "Dosis → opbrengst",
+        "DELETE_QUESTION": "Dit recept verwijderen? Zettingen die ermee zijn gemaakt behouden hun waarden.",
+        "TOAST_ADDED": "Recept toegevoegd",
+        "TOAST_EDITED": "Recept opgeslagen",
+        "TOAST_DELETED": "Recept verwijderd",
+        "TOAST_ARCHIVED": "Recept gearchiveerd",
+        "TOAST_RESTORED": "Recept hersteld",
+        "PLACE_HOLDER": {
+            "NAME": "bijv. V60 dagelijks",
+            "INSTRUCTIONS": "bijv. 45 s bloom met 50 g, daarna in twee keer schenken tot 250 g"
+        }
     }
 }
