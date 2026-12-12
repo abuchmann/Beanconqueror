@@ -143,6 +143,11 @@ export interface IBrew {
   water: string;
 
   /**
+   * UUID of the recipe this brew was started from, empty if none
+   */
+  recipe: string;
+
+  /**
    * Used for rentention calculation
    */
   bean_weight_in: number;

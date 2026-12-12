@@ -124,6 +124,7 @@ import { UIHelper } from '../../services/uiHelper';
 import { UILog } from '../../services/uiLog';
 import { UIMillStorage } from '../../services/uiMillStorage';
 import { UIPreparationStorage } from '../../services/uiPreparationStorage';
+import { UIRecipeStorage } from '../../services/uiRecipeStorage';
 import { UIRoastingMachineStorage } from '../../services/uiRoastingMachineStorage';
 import { UISettingsStorage } from '../../services/uiSettingsStorage';
 import { UIStorage } from '../../services/uiStorage';
@@ -196,6 +197,7 @@ export class SettingsPage {
   private readonly uiRoastingMachineStorage = inject(UIRoastingMachineStorage);
   private readonly uiGreenBeanStorage = inject(UIGreenBeanStorage);
   private readonly uiWaterStorage = inject(UIWaterStorage);
+  private readonly uiRecipeStorage = inject(UIRecipeStorage);
   private readonly bleManager = inject(CoffeeBluetoothDevicesService);
   private readonly uiToast = inject(UIToast);
   private readonly currencyService = inject(CurrencyService);
@@ -1634,6 +1636,9 @@ export class SettingsPage {
       if (!parsedContent[this.uiGraphStorage.getDBPath()]) {
         parsedContent[this.uiGraphStorage.getDBPath()] = [];
       }
+      if (!parsedContent[this.uiRecipeStorage.getDBPath()]) {
+        parsedContent[this.uiRecipeStorage.getDBPath()] = [];
+      }
       if (
         !parsedContent[this.uiPreparationStorage.getDBPath()] ||
         !parsedContent[this.uiBeanStorage.getDBPath()] ||
@@ -1790,6 +1795,7 @@ export class SettingsPage {
     await this.uiRoastingMachineStorage.reinitializeStorage();
     await this.uiWaterStorage.reinitializeStorage();
     await this.uiGraphStorage.reinitializeStorage();
+    await this.uiRecipeStorage.reinitializeStorage();
     await this.uiBaristamodeBrewStorage.reinitializeStorage();
 
     // Wait for every necessary service to be ready before starting the app
@@ -1807,6 +1813,7 @@ export class SettingsPage {
       this.uiRoastingMachineStorage.storageReady();
     const waterStorageCallback = this.uiWaterStorage.storageReady();
     const graphStorageCallback = this.uiGraphStorage.storageReady();
+    const recipeStorageCallback = this.uiRecipeStorage.storageReady();
     const baristamodeBrewStorageCallback =
       this.uiBaristamodeBrewStorage.storageReady();
 
@@ -1821,6 +1828,7 @@ export class SettingsPage {
       roastingMachineStorageCallback,
       waterStorageCallback,
       graphStorageCallback,
+      recipeStorageCallback,
       baristamodeBrewStorageCallback,
     ]);
     await this.uiUpdate.checkUpdate();

@@ -14,10 +14,12 @@ import { ICupping } from '../../interfaces/cupping/iCupping';
 import { IFlavor } from '../../interfaces/flavor/iFlavor';
 import { IMill } from '../../interfaces/mill/iMill';
 import { IPreparation } from '../../interfaces/preparation/iPreparation';
+import { IRecipe } from '../../interfaces/recipe/iRecipe';
 import { IWater } from '../../interfaces/water/iWater';
 import { UIBeanStorage } from '../../services/uiBeanStorage';
 import { UIMillStorage } from '../../services/uiMillStorage';
 import { UIPreparationStorage } from '../../services/uiPreparationStorage';
+import { UIRecipeStorage } from '../../services/uiRecipeStorage';
 import { UISettingsStorage } from '../../services/uiSettingsStorage';
 import { UIWaterStorage } from '../../services/uiWaterStorage';
 import { Bean } from '../bean/bean';
@@ -25,6 +27,7 @@ import { Mill } from '../mill/mill';
 import { Config } from '../objectConfig/objectConfig';
 import { Preparation } from '../preparation/preparation';
 import { PreparationTool } from '../preparation/preparationTool';
+import { Recipe } from '../recipe/recipe';
 import { Water } from '../water/water';
 import { CustomInformationBrew } from './customInformationBrew';
 import { PreparationDeviceBrew } from './preparationDeviceBrew';
@@ -37,12 +40,14 @@ export class BrewInstanceHelper {
   public static mills: any = {};
   public static beans: any = {};
   public static waters: any = {};
+  public static recipes: any = {};
 
   public static setEntryAmountBackToZero() {
     this.preparations = {};
     this.mills = {};
     this.beans = {};
     this.waters = {};
+    this.recipes = {};
   }
 }
 export class Brew implements IBrew {
@@ -79,6 +84,7 @@ export class Brew implements IBrew {
   public tds: number;
   // UUID
   public water: string;
+  public recipe: string;
   public bean_weight_in: number;
 
   public vessel_weight: number;
@@ -175,6 +181,7 @@ export class Brew implements IBrew {
     this.favourite = false;
     this.best_brew = false;
     this.water = '';
+    this.recipe = '';
     this.vessel_name = '';
     this.vessel_weight = 0;
 
@@ -209,6 +216,9 @@ export class Brew implements IBrew {
         predefined_flavors: {},
         custom_flavors: [],
       } as IFlavor;
+    }
+    if (this.recipe === undefined || this.recipe === null) {
+      this.recipe = '';
     }
   }
 
@@ -295,6 +305,30 @@ export class Brew implements IBrew {
     }
 
     return BrewInstanceHelper.waters[uniqueCachingID];
+  }
+
+  /**
+   * Returns the recipe this brew was started from, or undefined if none
+   * (or if the recipe no longer exists).
+   */
+  public getRecipe(): Recipe | undefined {
+    if (!this.recipe) {
+      return undefined;
+    }
+    const uniqueCachingID = this.config.uuid + '-' + this.recipe;
+    const cached: Recipe = BrewInstanceHelper.recipes[uniqueCachingID];
+    if (cached === undefined || cached.config.uuid !== this.recipe) {
+      const iRecipe: IRecipe = this.getRecipeStorageInstance()?.getByUUID(
+        this.recipe,
+      ) as IRecipe;
+      if (!iRecipe) {
+        return undefined;
+      }
+      const recipe: Recipe = new Recipe();
+      recipe.initializeByObject(iRecipe);
+      BrewInstanceHelper.recipes[uniqueCachingID] = recipe;
+    }
+    return BrewInstanceHelper.recipes[uniqueCachingID];
   }
 
   /**
@@ -714,6 +748,10 @@ export class Brew implements IBrew {
     uiMillStorage = UIMillStorage.getInstance();
 
     return uiMillStorage;
+  }
+
+  private getRecipeStorageInstance(): UIRecipeStorage {
+    return UIRecipeStorage.getInstance();
   }
 
   private getWaterStorageInstance(): UIWaterStorage {

@@ -99,6 +99,7 @@ import { UIMillHelper } from '../services/uiMillHelper';
 import { UIMillStorage } from '../services/uiMillStorage';
 import { UIPreparationHelper } from '../services/uiPreparationHelper';
 import { UIPreparationStorage } from '../services/uiPreparationStorage';
+import { UIRecipeStorage } from '../services/uiRecipeStorage';
 import { UIRoastingMachineStorage } from '../services/uiRoastingMachineStorage';
 import { UISettingsStorage } from '../services/uiSettingsStorage';
 import { UIStorage } from '../services/uiStorage';
@@ -158,6 +159,7 @@ export class AppComponent implements AfterViewInit {
   private readonly uiRoastingMachineStorage = inject(UIRoastingMachineStorage);
   private readonly intentHandlerService = inject(IntentHandlerService);
   private readonly uiWaterStorage = inject(UIWaterStorage);
+  private readonly uiRecipeStorage = inject(UIRecipeStorage);
   private readonly uiBeanHelper = inject(UIBeanHelper);
   private readonly uiMillHelper = inject(UIMillHelper);
   private readonly uiPreparationHelper = inject(UIPreparationHelper);
@@ -493,6 +495,7 @@ export class AppComponent implements AfterViewInit {
         await this.uiRoastingMachineStorage.initializeStorage();
         await this.uiWaterStorage.initializeStorage();
         await this.uiGraphStorage.initializeStorage();
+        await this.uiRecipeStorage.initializeStorage();
         await this.uiBaristamodeBrewStorage.initializeStorage();
 
         // Wait for every necessary service to be ready before starting the app
@@ -511,6 +514,7 @@ export class AppComponent implements AfterViewInit {
           this.uiRoastingMachineStorage.storageReady();
         const waterStorageCallback = this.uiWaterStorage.storageReady();
         const graphStorageCallback = this.uiGraphStorage.storageReady();
+        const recipeStorageCallback = this.uiRecipeStorage.storageReady();
         const baristamodeBrewStorageCallback =
           this.uiBaristamodeBrewStorage.storageReady();
 
@@ -525,6 +529,7 @@ export class AppComponent implements AfterViewInit {
           roastingMachineStorageCallback,
           waterStorageCallback,
           graphStorageCallback,
+          recipeStorageCallback,
           baristamodeBrewStorageCallback,
         ]).then(
           async () => {
@@ -826,6 +831,9 @@ export class AppComponent implements AfterViewInit {
       this.checkAndActivateTheBaristaModeIfNeeded();
     });
     this.uiMillStorage.attachOnEvent().subscribe((_val) => {
+      BrewInstanceHelper.setEntryAmountBackToZero();
+    });
+    this.uiRecipeStorage.attachOnEvent().subscribe((_val) => {
       BrewInstanceHelper.setEntryAmountBackToZero();
     });
     this.uiSettingsStorage.attachOnEvent().subscribe(() => {
