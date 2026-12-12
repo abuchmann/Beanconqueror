@@ -11,6 +11,7 @@ export interface IOrderBrewParameter {
     mill_timer: number;
     pressure_profile: number;
     method_of_preparation_tool: number;
+    recipe: number;
   };
 
   while: {

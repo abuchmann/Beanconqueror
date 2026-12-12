@@ -9,6 +9,17 @@
 <ion-card [hidden]='data.manage_parameters.set_last_coffee_brew==false' class='ion-padding' style='margin-top:30px;'>
 
   <ion-title class='ion-no-padding'>{{"SORT_PARAMETERS_BEFORE" | translate  }}</ion-title>
+  @if (uiSettingsStorage.getSettings().show_recipe_section) {
+    <ion-item tappable>
+      <ion-checkbox label-placement='start' (ngModelChange)='save()'
+                    [(ngModel)]='data.default_last_coffee_parameters.recipe'>
+        <div class='ion-label'>
+          <h2>{{"RECIPE_SECTION.RECIPE" | translate}}</h2>
+          <p>{{"RECIPE_SECTION.PARAMETER_DESCRIPTION" | translate}}</p>
+        </div>
+      </ion-checkbox>
+    </ion-item>
+  }
   <ion-item tappable>
     <ion-checkbox label-placement='start' (ngModelChange)='save()'
                   [(ngModel)]='data.default_last_coffee_parameters.bean_type'>

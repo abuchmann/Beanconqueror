@@ -15,6 +15,7 @@ export class OrderBrewParameter implements IOrderBrewParameter {
     water: number;
     vessel: number;
     pressure_profile: number;
+    recipe: number;
   };
 
   public while: {
@@ -51,6 +52,7 @@ export class OrderBrewParameter implements IOrderBrewParameter {
       water: 11,
       vessel: 12,
       pressure_profile: 13,
+      recipe: 0,
     };
 
     this.while = {
@@ -132,6 +134,8 @@ export class OrderBrewParameter implements IOrderBrewParameter {
         return 'BREW_DATA_BEAN_WEIGHT_IN';
       case 'vessel':
         return 'BREW_DATA_VESSEL';
+      case 'recipe':
+        return 'RECIPE_SECTION.RECIPE';
       default:
         return _key;
     }

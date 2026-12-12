@@ -2,6 +2,17 @@
 <ion-card  class="ion-padding" >
 
   <ion-title class="ion-no-padding">{{"SORT_PARAMETERS_BEFORE" | translate  }}</ion-title>
+  @if (uiSettingsStorage.getSettings().show_recipe_section) {
+    <ion-item tappable>
+      <ion-checkbox label-placement='start' (ngModelChange)='save()'
+                    [(ngModel)]='data.visible_list_view_parameters.recipe'>
+        <div class='ion-label'>
+          <h2>{{"RECIPE_SECTION.RECIPE" | translate}}</h2>
+          <p>{{"RECIPE_SECTION.PARAMETER_DESCRIPTION" | translate}}</p>
+        </div>
+      </ion-checkbox>
+    </ion-item>
+  }
   <ion-item [disabled]="true" tappable>
     <ion-checkbox label-placement='start' (ngModelChange)="save()"
                   [(ngModel)]="data.visible_list_view_parameters.bean_type"><div class='ion-label'>{{"BREW_DATA_BEAN_TYPE" | translate}}</div></ion-checkbox>

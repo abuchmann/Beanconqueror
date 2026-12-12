@@ -176,6 +176,12 @@ export class RecipeDetailComponent {
     this.load();
   }
 
+  public async brew(): Promise<void> {
+    const recipe = this.data;
+    this.dismiss();
+    await this.uiBrewHelper.addBrewWithRecipe(recipe);
+  }
+
   public async showBrews(): Promise<void> {
     await this.uiBrewHelper.showAssociatedBrews(
       this.data.config.uuid,

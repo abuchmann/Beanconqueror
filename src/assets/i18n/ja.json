@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "レシピを削除しました",
         "TOAST_ARCHIVED": "レシピをアーカイブしました",
         "TOAST_RESTORED": "レシピを復元しました",
+        "PARAMETER_DESCRIPTION": "保存したレシピを選んで抽出を事前入力します",
+        "BREW_WITH_RECIPE": "レシピで抽出",
+        "SAVE_AS_RECIPE": "レシピとして保存",
+        "TOAST_APPLIED": "レシピを適用しました",
         "PLACE_HOLDER": {
             "NAME": "例：毎日のV60",
+            "CHOOSE_RECIPE": "レシピを選択（任意）",
             "INSTRUCTIONS": "例：50gで45秒蒸らし、その後2回に分けて250gまで注ぐ"
         }
     }

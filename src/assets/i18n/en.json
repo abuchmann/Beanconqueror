@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Recipe deleted",
         "TOAST_ARCHIVED": "Recipe archived",
         "TOAST_RESTORED": "Recipe restored",
+        "PARAMETER_DESCRIPTION": "Pick a saved recipe to prefill the brew",
+        "BREW_WITH_RECIPE": "Brew with recipe",
+        "SAVE_AS_RECIPE": "Save as recipe",
+        "TOAST_APPLIED": "Recipe applied",
         "PLACE_HOLDER": {
             "NAME": "e.g. V60 everyday",
+            "CHOOSE_RECIPE": "Choose a recipe (optional)",
             "INSTRUCTIONS": "e.g. Bloom with 50 g for 45 s, then pour to 250 g in two pours"
         }
     }

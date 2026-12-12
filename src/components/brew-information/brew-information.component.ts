@@ -36,6 +36,7 @@ import { addIcons } from 'ionicons';
 import {
   analyticsOutline,
   archive,
+  bookOutline,
   heart,
   snowOutline,
   trophy,
@@ -82,6 +83,7 @@ import { UIGraphHelper } from '../../services/uiGraphHelper';
 import { UIHealthKit } from '../../services/uiHealthKit';
 import { UIHelper } from '../../services/uiHelper';
 import { UIImage } from '../../services/uiImage';
+import { UIRecipeHelper } from '../../services/uiRecipeHelper';
 import { UISettingsStorage } from '../../services/uiSettingsStorage';
 import { UIToast } from '../../services/uiToast';
 import { VisualizerService } from '../../services/visualizerService/visualizer-service.service';
@@ -153,11 +155,13 @@ export class BrewInformationComponent implements OnInit, OnChanges {
   private readonly visualizerService = inject(VisualizerService);
   private readonly uiGraphHelper = inject(UIGraphHelper);
   private readonly menu = inject(MenuController);
+  private readonly uiRecipeHelper = inject(UIRecipeHelper);
 
   constructor() {
     addIcons({
       analyticsOutline,
       archive,
+      bookOutline,
       heart,
       snowOutline,
       trophy,
@@ -376,6 +380,12 @@ export class BrewInformationComponent implements OnInit, OnChanges {
         translationKey: 'POPOVER_BREWS_OPTION_FAST_REPEAT',
         icon: 'beanconqueror-fast-repeat',
         visible: this.settings.fast_brew_repeat && !this.brew.isArchived(),
+      }),
+      popoverAction({
+        role: BREW_ACTION.SAVE_AS_RECIPE,
+        translationKey: 'RECIPE_SECTION.SAVE_AS_RECIPE',
+        icon: 'book-outline',
+        visible: this.settings.show_recipe_section === true,
       }),
       popoverAction({
         role: BREW_ACTION.TOGGLE_FAVOURITE,
@@ -639,6 +649,9 @@ export class BrewInformationComponent implements OnInit, OnChanges {
         break;
       case BREW_ACTION.TOGGLE_FAVOURITE:
         await this.toggleFavourite();
+        break;
+      case BREW_ACTION.SAVE_AS_RECIPE:
+        await this.uiRecipeHelper.addRecipeFromBrew(this.brew);
         break;
       case BREW_ACTION.SHARE:
         await this.share();

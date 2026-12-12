@@ -70,6 +70,7 @@ export class UIUpdate {
         'UPDATE_13',
         'UPDATE_14',
         'UPDATE_15',
+        'UPDATE_16',
       ];
       const version: Version = this.uiVersionStorage.getVersion();
       const _silentUpdate = hasData;
@@ -98,6 +99,7 @@ export class UIUpdate {
       await this.__checkUpdateForDataVersion('UPDATE_13', !hasData);
       await this.__checkUpdateForDataVersion('UPDATE_14', !hasData);
       await this.__checkUpdateForDataVersion('UPDATE_15', !hasData);
+      await this.__checkUpdateForDataVersion('UPDATE_16', !hasData);
     } catch (ex) {
       if (this.uiAlert.isLoadingSpinnerShown()) {
         await this.uiAlert.hideLoadingSpinner();
@@ -622,6 +624,38 @@ export class UIUpdate {
               }
             }
             break;
+          case 'UPDATE_16': {
+            // The recipe field is new in the brew form: put it on top of
+            // the "before brew" section, as picking a recipe fills the rest.
+            const settings_v16: any = this.uiSettingsStorage.getSettings();
+            if (this.__addRecipeToBrewOrder(settings_v16.brew_order)) {
+              await this.uiSettingsStorage.saveSettings(settings_v16);
+            }
+            const preparations_v16: Array<Preparation> =
+              this.uiPreparationStorage.getAllEntries();
+            for (const prep of preparations_v16) {
+              let prepChanged = this.__addRecipeToBrewOrder(prep.brew_order);
+              // Stored preparations don't merge new parameter defaults.
+              if (
+                prep.manage_parameters &&
+                prep.manage_parameters.recipe === undefined
+              ) {
+                prep.manage_parameters.recipe = true;
+                prepChanged = true;
+              }
+              if (
+                prep.repeat_coffee_parameters &&
+                prep.repeat_coffee_parameters.recipe === undefined
+              ) {
+                prep.repeat_coffee_parameters.recipe = true;
+                prepChanged = true;
+              }
+              if (prepChanged) {
+                await this.uiPreparationStorage.update(prep);
+              }
+            }
+            break;
+          }
           default:
             break;
         }
@@ -632,6 +666,26 @@ export class UIUpdate {
       }
     });
     return promise;
+  }
+
+  /**
+   * Adds the recipe field in front of all other "before brew" fields.
+   * Returns true when the order was changed.
+   */
+  private __addRecipeToBrewOrder(_brewOrder: {
+    before: Record<string, number>;
+  }): boolean {
+    if (!_brewOrder?.before) {
+      return false;
+    }
+    const before = _brewOrder.before;
+    if (before.recipe !== null && before.recipe !== undefined) {
+      return false;
+    }
+    const numbers = Object.values(before).filter((n) => typeof n === 'number');
+    const lowest = numbers.length > 0 ? Math.min(...numbers) : 1;
+    before.recipe = lowest - 1;
+    return true;
   }
 
   private async __checkUpdateForDataVersion(

@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Rezept gelöscht",
         "TOAST_ARCHIVED": "Rezept archiviert",
         "TOAST_RESTORED": "Rezept wiederhergestellt",
+        "PARAMETER_DESCRIPTION": "Gespeichertes Rezept wählen, um die Brühung vorauszufüllen",
+        "BREW_WITH_RECIPE": "Mit Rezept brühen",
+        "SAVE_AS_RECIPE": "Als Rezept speichern",
+        "TOAST_APPLIED": "Rezept übernommen",
         "PLACE_HOLDER": {
             "NAME": "z. B. V60 Alltag",
+            "CHOOSE_RECIPE": "Rezept auswählen (optional)",
             "INSTRUCTIONS": "z. B. 45 s mit 50 g blühen lassen, dann in zwei Aufgüssen auf 250 g"
         }
     }

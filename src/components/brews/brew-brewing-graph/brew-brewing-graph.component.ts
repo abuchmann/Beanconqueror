@@ -4865,6 +4865,23 @@ export class BrewBrewingGraphComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Re-reads the reference graph set on the brew (e.g. by a recipe)
+   * and redraws the chart with it.
+   */
+  public async applyReferenceFlowProfile() {
+    if (
+      !this.data.reference_flow_profile ||
+      this.data.reference_flow_profile.type === REFERENCE_GRAPH_TYPE.NONE
+    ) {
+      this.reference_profile_raw = new BrewFlow();
+    } else {
+      await this.readReferenceFlowProfile(this.data);
+    }
+    this.lastChartRenderingInstance = -1;
+    this.initializeFlowChart(true);
+  }
+
   public async chooseGraphToSetAsReference() {
     const modal = await this.modalController.create({
       component: BrewChooseGraphReferenceComponent,

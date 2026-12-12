@@ -83,7 +83,8 @@ export class RecipeOverlayDirective implements DoCheck {
   }
 
   private __generateOutputText(_uuid: string | string[]) {
-    if (!_uuid) {
+    if (!_uuid || (Array.isArray(_uuid) && _uuid.length === 0)) {
+      this.el.nativeElement.selectedText = '';
       return;
     }
     let generatedText = '';

@@ -21,6 +21,7 @@ import { PressureDevice } from '../classes/devices/pressureBluetoothDevice';
 import { Mill } from '../classes/mill/mill';
 import { Preparation } from '../classes/preparation/preparation';
 import { PreparationDeviceType } from '../classes/preparationDevice';
+import { Recipe } from '../classes/recipe/recipe';
 import { Settings } from '../classes/settings/settings';
 import BREW_TRACKING from '../data/tracking/brewTracking';
 import { PREPARATION_STYLE_TYPE } from '../enums/preparations/preparationStyleTypes';
@@ -617,6 +618,30 @@ export class UIBrewHelper {
         component: BrewAddComponent,
         id: BrewAddComponent.COMPONENT_ID,
         componentProps: { bean_preset: _bean },
+      });
+      await modal.present();
+      await modal.onWillDismiss();
+    }
+  }
+
+  /**
+   * Opens a new brew prefilled from the recipe. The last brew made with the
+   * recipe's preparation is loaded first, so fields the recipe leaves empty
+   * keep their usual defaults.
+   */
+  public async addBrewWithRecipe(_recipe: Recipe) {
+    if (this.canBrewIfNotShowMessage()) {
+      const componentProps: Record<string, unknown> = {
+        recipe_preset: _recipe,
+      };
+      const preparation = _recipe.getPreparation();
+      if (preparation && !preparation.finished) {
+        componentProps.loadSpecificLastPreparation = preparation;
+      }
+      const modal = await this.modalController.create({
+        component: BrewAddComponent,
+        id: BrewAddComponent.COMPONENT_ID,
+        componentProps,
       });
       await modal.present();
       await modal.onWillDismiss();

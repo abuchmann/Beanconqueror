@@ -25,6 +25,7 @@ export class DefaultBrewParameter implements IBrewParameter {
   public water: boolean;
   public bean_weight_in: boolean;
   public vessel: boolean;
+  public recipe: boolean;
   constructor() {
     this.bean_type = true;
     this.brew_temperature_time = false;
@@ -51,5 +52,6 @@ export class DefaultBrewParameter implements IBrewParameter {
     this.water = false;
     this.bean_weight_in = false;
     this.vessel = false;
+    this.recipe = false;
   }
 }

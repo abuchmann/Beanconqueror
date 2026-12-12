@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Oppskrift slettet",
         "TOAST_ARCHIVED": "Oppskrift arkivert",
         "TOAST_RESTORED": "Oppskrift gjenopprettet",
+        "PARAMETER_DESCRIPTION": "Velg en lagret oppskrift for å forhåndsutfylle bryggingen",
+        "BREW_WITH_RECIPE": "Brygg med oppskrift",
+        "SAVE_AS_RECIPE": "Lagre som oppskrift",
+        "TOAST_APPLIED": "Oppskrift brukt",
         "PLACE_HOLDER": {
             "NAME": "f.eks. V60 hverdag",
+            "CHOOSE_RECIPE": "Velg en oppskrift (valgfritt)",
             "INSTRUCTIONS": "f.eks. Bloom med 50 g i 45 s, hell deretter til 250 g i to omganger"
         }
     }

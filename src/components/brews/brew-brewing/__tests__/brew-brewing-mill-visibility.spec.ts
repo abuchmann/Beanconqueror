@@ -46,11 +46,13 @@ import { UIBrewHelper } from '../../../../services/uiBrewHelper';
 import { UIBrewStorage } from '../../../../services/uiBrewStorage';
 import { UIExcel } from '../../../../services/uiExcel';
 import { UIFileHelper } from '../../../../services/uiFileHelper';
+import { UIGraphStorage } from '../../../../services/uiGraphStorage.service';
 import { UIHelper } from '../../../../services/uiHelper';
 import { UILog } from '../../../../services/uiLog';
 import { UIMillStorage } from '../../../../services/uiMillStorage';
 import { UIPreparationHelper } from '../../../../services/uiPreparationHelper';
 import { UIPreparationStorage } from '../../../../services/uiPreparationStorage';
+import { UIRecipeStorage } from '../../../../services/uiRecipeStorage';
 import { UISettingsStorage } from '../../../../services/uiSettingsStorage';
 import { UIToast } from '../../../../services/uiToast';
 import { UIWaterStorage } from '../../../../services/uiWaterStorage';
@@ -155,6 +157,14 @@ describe('BrewBrewingComponent mill visibility', () => {
         {
           provide: UIWaterStorage,
           useValue: jasmine.createSpyObj('UIWaterStorage', ['getAllEntries']),
+        },
+        {
+          provide: UIRecipeStorage,
+          useValue: jasmine.createSpyObj('UIRecipeStorage', ['getEntryByUUID']),
+        },
+        {
+          provide: UIGraphStorage,
+          useValue: jasmine.createSpyObj('UIGraphStorage', ['getEntryByUUID']),
         },
         {
           provide: UIPreparationStorage,

@@ -28,4 +28,5 @@ export interface IManageBrewParameter {
   water: boolean;
   bean_weight_in: boolean;
   vessel: boolean;
+  recipe: boolean;
 }

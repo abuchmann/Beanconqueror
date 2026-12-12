@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Recept verwijderd",
         "TOAST_ARCHIVED": "Recept gearchiveerd",
         "TOAST_RESTORED": "Recept hersteld",
+        "PARAMETER_DESCRIPTION": "Kies een opgeslagen recept om de bereiding vooraf in te vullen",
+        "BREW_WITH_RECIPE": "Zetten met recept",
+        "SAVE_AS_RECIPE": "Opslaan als recept",
+        "TOAST_APPLIED": "Recept toegepast",
         "PLACE_HOLDER": {
             "NAME": "bijv. V60 dagelijks",
+            "CHOOSE_RECIPE": "Kies een recept (optioneel)",
             "INSTRUCTIONS": "bijv. 45 s bloom met 50 g, daarna in twee keer schenken tot 250 g"
         }
     }

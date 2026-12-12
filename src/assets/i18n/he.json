@@ -1779,8 +1779,13 @@
         "TOAST_DELETED": "המתכון נמחק",
         "TOAST_ARCHIVED": "המתכון הועבר לארכיון",
         "TOAST_RESTORED": "המתכון שוחזר",
+        "PARAMETER_DESCRIPTION": "בחרו מתכון שמור כדי למלא מראש את החליטה",
+        "BREW_WITH_RECIPE": "חליטה לפי מתכון",
+        "SAVE_AS_RECIPE": "שמירה כמתכון",
+        "TOAST_APPLIED": "המתכון הוחל",
         "PLACE_HOLDER": {
             "NAME": "לדוגמה: V60 יומיומי",
+            "CHOOSE_RECIPE": "בחרו מתכון (אופציונלי)",
             "INSTRUCTIONS": "לדוגמה: בלום עם 50 גרם למשך 45 שניות, ואז למזוג עד 250 גרם בשתי מזיגות"
         }
     }

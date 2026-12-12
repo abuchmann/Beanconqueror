@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Receta eliminada",
         "TOAST_ARCHIVED": "Receta archivada",
         "TOAST_RESTORED": "Receta restaurada",
+        "PARAMETER_DESCRIPTION": "Elige una receta guardada para rellenar la preparación",
+        "BREW_WITH_RECIPE": "Preparar con receta",
+        "SAVE_AS_RECIPE": "Guardar como receta",
+        "TOAST_APPLIED": "Receta aplicada",
         "PLACE_HOLDER": {
             "NAME": "p. ej. V60 diario",
+            "CHOOSE_RECIPE": "Elige una receta (opcional)",
             "INSTRUCTIONS": "p. ej. Bloom con 50 g durante 45 s, luego verter hasta 250 g en dos vertidos"
         }
     }

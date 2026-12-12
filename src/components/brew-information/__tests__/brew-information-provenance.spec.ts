@@ -36,6 +36,7 @@ import { UIHelper } from '../../../services/uiHelper';
 import { UIImage } from '../../../services/uiImage';
 import { UIMillStorage } from '../../../services/uiMillStorage';
 import { UIPreparationStorage } from '../../../services/uiPreparationStorage';
+import { UIRecipeHelper } from '../../../services/uiRecipeHelper';
 import { UISettingsStorage } from '../../../services/uiSettingsStorage';
 import { UIToast } from '../../../services/uiToast';
 import { VisualizerService } from '../../../services/visualizerService/visualizer-service.service';
@@ -145,6 +146,12 @@ describe('BrewInformationComponent imported provenance', () => {
           provide: UIFileHelper,
           useValue: jasmine.createSpyObj('UIFileHelper', [
             'readInternalJSONFile',
+          ]),
+        },
+        {
+          provide: UIRecipeHelper,
+          useValue: jasmine.createSpyObj('UIRecipeHelper', [
+            'addRecipeFromBrew',
           ]),
         },
         {

@@ -1779,8 +1779,13 @@
         "TOAST_DELETED": "تم حذف الوصفة",
         "TOAST_ARCHIVED": "تمت أرشفة الوصفة",
         "TOAST_RESTORED": "تمت استعادة الوصفة",
+        "PARAMETER_DESCRIPTION": "اختر وصفة محفوظة لملء التحضير مسبقًا",
+        "BREW_WITH_RECIPE": "التحضير بالوصفة",
+        "SAVE_AS_RECIPE": "حفظ كوصفة",
+        "TOAST_APPLIED": "تم تطبيق الوصفة",
         "PLACE_HOLDER": {
             "NAME": "مثال: V60 اليومي",
+            "CHOOSE_RECIPE": "اختر وصفة (اختياري)",
             "INSTRUCTIONS": "مثال: تفتيح بـ 50 غ لمدة 45 ث، ثم الصب حتى 250 غ على دفعتين"
         }
     }

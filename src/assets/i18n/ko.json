@@ -1779,8 +1779,13 @@
         "TOAST_DELETED": "레시피가 삭제되었습니다",
         "TOAST_ARCHIVED": "레시피가 보관되었습니다",
         "TOAST_RESTORED": "레시피가 복원되었습니다",
+        "PARAMETER_DESCRIPTION": "저장된 레시피를 선택해 추출 정보를 미리 채웁니다",
+        "BREW_WITH_RECIPE": "레시피로 추출",
+        "SAVE_AS_RECIPE": "레시피로 저장",
+        "TOAST_APPLIED": "레시피가 적용되었습니다",
         "PLACE_HOLDER": {
             "NAME": "예: 매일 마시는 V60",
+            "CHOOSE_RECIPE": "레시피 선택 (선택 사항)",
             "INSTRUCTIONS": "예: 50g으로 45초 뜸 들인 후 두 번에 나눠 250g까지 붓기"
         }
     }

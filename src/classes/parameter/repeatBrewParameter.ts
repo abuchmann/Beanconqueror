@@ -27,6 +27,7 @@ export class RepeatBrewParameter implements IBrewParameter {
   public water: boolean;
   public bean_weight_in: boolean;
   public vessel: boolean;
+  public recipe: boolean;
   constructor() {
     this.bean_type = true;
     this.brew_temperature_time = true;
@@ -53,6 +54,7 @@ export class RepeatBrewParameter implements IBrewParameter {
     this.water = true;
     this.bean_weight_in = true;
     this.vessel = true;
+    this.recipe = true;
 
     this.repeat_coffee_active = true;
   }

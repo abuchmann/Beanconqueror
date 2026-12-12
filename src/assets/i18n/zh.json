@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "配方已删除",
         "TOAST_ARCHIVED": "配方已归档",
         "TOAST_RESTORED": "配方已恢复",
+        "PARAMETER_DESCRIPTION": "选择已保存的配方以预填冲煮",
+        "BREW_WITH_RECIPE": "按配方冲煮",
+        "SAVE_AS_RECIPE": "保存为配方",
+        "TOAST_APPLIED": "已应用配方",
         "PLACE_HOLDER": {
             "NAME": "例如：日常 V60",
+            "CHOOSE_RECIPE": "选择配方（可选）",
             "INSTRUCTIONS": "例如：用 50 克闷蒸 45 秒，然后分两次注水至 250 克"
         }
     }

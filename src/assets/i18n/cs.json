@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Recept smazán",
         "TOAST_ARCHIVED": "Recept archivován",
         "TOAST_RESTORED": "Recept obnoven",
+        "PARAMETER_DESCRIPTION": "Vyberte uložený recept pro předvyplnění přípravy",
+        "BREW_WITH_RECIPE": "Připravit podle receptu",
+        "SAVE_AS_RECIPE": "Uložit jako recept",
+        "TOAST_APPLIED": "Recept použit",
         "PLACE_HOLDER": {
             "NAME": "např. V60 na každý den",
+            "CHOOSE_RECIPE": "Vyberte recept (volitelné)",
             "INSTRUCTIONS": "např. Bloom s 50 g na 45 s, pak nalít do 250 g ve dvou dávkách"
         }
     }

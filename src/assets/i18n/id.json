@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Resep dihapus",
         "TOAST_ARCHIVED": "Resep diarsipkan",
         "TOAST_RESTORED": "Resep dipulihkan",
+        "PARAMETER_DESCRIPTION": "Pilih resep tersimpan untuk mengisi seduhan terlebih dahulu",
+        "BREW_WITH_RECIPE": "Seduh dengan resep",
+        "SAVE_AS_RECIPE": "Simpan sebagai resep",
+        "TOAST_APPLIED": "Resep diterapkan",
         "PLACE_HOLDER": {
             "NAME": "mis. V60 harian",
+            "CHOOSE_RECIPE": "Pilih resep (opsional)",
             "INSTRUCTIONS": "mis. Bloom 50 g selama 45 dtk, lalu tuang hingga 250 g dalam dua kali"
         }
     }

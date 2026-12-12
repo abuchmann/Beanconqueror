@@ -25,6 +25,7 @@ export class ListViewBrewParameter implements IBrewParameter {
   public water: boolean;
   public bean_weight_in: boolean;
   public vessel: boolean;
+  public recipe: boolean;
 
   public bean_age_by_brew_date: boolean;
   constructor() {
@@ -55,6 +56,7 @@ export class ListViewBrewParameter implements IBrewParameter {
     this.water = false;
     this.bean_weight_in = false;
     this.vessel = false;
+    this.recipe = false;
 
     this.bean_age_by_brew_date = false;
   }

@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Przepis usunięty",
         "TOAST_ARCHIVED": "Przepis zarchiwizowany",
         "TOAST_RESTORED": "Przepis przywrócony",
+        "PARAMETER_DESCRIPTION": "Wybierz zapisany przepis, aby wstępnie wypełnić parzenie",
+        "BREW_WITH_RECIPE": "Zaparz według przepisu",
+        "SAVE_AS_RECIPE": "Zapisz jako przepis",
+        "TOAST_APPLIED": "Zastosowano przepis",
         "PLACE_HOLDER": {
             "NAME": "np. V60 na co dzień",
+            "CHOOSE_RECIPE": "Wybierz przepis (opcjonalnie)",
             "INSTRUCTIONS": "np. Bloom 50 g przez 45 s, potem dolewaj do 250 g w dwóch etapach"
         }
     }

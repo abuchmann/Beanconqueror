@@ -1779,8 +1779,13 @@
         "TOAST_DELETED": "Recepta eliminada",
         "TOAST_ARCHIVED": "Recepta arxivada",
         "TOAST_RESTORED": "Recepta restaurada",
+        "PARAMETER_DESCRIPTION": "Tria una recepta desada per emplenar la preparació",
+        "BREW_WITH_RECIPE": "Preparar amb recepta",
+        "SAVE_AS_RECIPE": "Desa com a recepta",
+        "TOAST_APPLIED": "Recepta aplicada",
         "PLACE_HOLDER": {
             "NAME": "p. ex. V60 diari",
+            "CHOOSE_RECIPE": "Tria una recepta (opcional)",
             "INSTRUCTIONS": "p. ex. Bloom amb 50 g durant 45 s, després aboca fins a 250 g en dues vegades"
         }
     }

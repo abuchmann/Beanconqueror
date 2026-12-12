@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Tarif silindi",
         "TOAST_ARCHIVED": "Tarif arşivlendi",
         "TOAST_RESTORED": "Tarif geri yüklendi",
+        "PARAMETER_DESCRIPTION": "Demlemeyi önceden doldurmak için kayıtlı bir tarif seçin",
+        "BREW_WITH_RECIPE": "Tarifle demle",
+        "SAVE_AS_RECIPE": "Tarif olarak kaydet",
+        "TOAST_APPLIED": "Tarif uygulandı",
         "PLACE_HOLDER": {
             "NAME": "örn. Günlük V60",
+            "CHOOSE_RECIPE": "Bir tarif seçin (isteğe bağlı)",
             "INSTRUCTIONS": "örn. 50 g ile 45 sn bloom, ardından iki dökümde 250 g'a tamamla"
         }
     }

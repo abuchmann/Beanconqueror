@@ -195,6 +195,18 @@
           </ion-label>
         </ion-item>
       }
+      @if(data.recipe && settings.show_recipe_section && (settings | brewFieldVisiblePipe: [settings.manage_parameters.recipe,
+        choosenPreparation.manage_parameters.recipe,
+        choosenPreparation.use_custom_parameters])) {
+        <ion-item [style.order]="(settings | brewFieldOrderPipe: [settings.brew_order.before.recipe,
+          choosenPreparation.brew_order.before.recipe,
+          choosenPreparation.use_custom_parameters])">
+          <ion-label>
+            <h2>{{"RECIPE_SECTION.RECIPE" | translate}}:</h2>
+            <h3>{{data | brewFunctionPipe: BREW_FUNCTION_PIPE_ENUM.GET_RECIPE_NAME}}</h3>
+          </ion-label>
+        </ion-item>
+      }
       @if((settings | brewFieldVisiblePipe: [settings.manage_parameters.water,
         choosenPreparation.manage_parameters.water,
         choosenPreparation.use_custom_parameters])) {

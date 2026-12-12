@@ -1932,8 +1932,13 @@
         "TOAST_DELETED": "Recette supprimée",
         "TOAST_ARCHIVED": "Recette archivée",
         "TOAST_RESTORED": "Recette restaurée",
+        "PARAMETER_DESCRIPTION": "Choisir une recette enregistrée pour préremplir l'infusion",
+        "BREW_WITH_RECIPE": "Infuser avec la recette",
+        "SAVE_AS_RECIPE": "Enregistrer comme recette",
+        "TOAST_APPLIED": "Recette appliquée",
         "PLACE_HOLDER": {
             "NAME": "ex. V60 quotidien",
+            "CHOOSE_RECIPE": "Choisir une recette (facultatif)",
             "INSTRUCTIONS": "ex. Bloom avec 50 g pendant 45 s, puis verser jusqu'à 250 g en deux versements"
         }
     }

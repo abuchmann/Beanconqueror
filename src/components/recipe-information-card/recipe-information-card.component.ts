@@ -103,6 +103,12 @@ export class RecipeInformationCardComponent {
   private buildActions(): PopoverAction[] {
     return [
       popoverAction({
+        role: RECIPE_ACTION.BREW,
+        translationKey: 'RECIPE_SECTION.BREW_WITH_RECIPE',
+        icon: 'beanconqueror-brew',
+        visible: this.recipe.finished === false,
+      }),
+      popoverAction({
         role: RECIPE_ACTION.DETAIL,
         translationKey: 'DETAIL',
         icon: 'beanconqueror-detail',
@@ -157,6 +163,9 @@ export class RecipeInformationCardComponent {
 
   private async internalAction(action: RECIPE_ACTION) {
     switch (action) {
+      case RECIPE_ACTION.BREW:
+        await this.uiBrewHelper.addBrewWithRecipe(this.recipe);
+        break;
       case RECIPE_ACTION.DETAIL:
         await this.uiRecipeHelper.detailRecipe(this.recipe);
         break;

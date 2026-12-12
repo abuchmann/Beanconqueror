@@ -36,6 +36,7 @@ import {
 import { addIcons } from 'ionicons';
 import {
   analyticsOutline,
+  closeCircleOutline,
   download,
   expandOutline,
   globeOutline,
@@ -66,6 +67,8 @@ import { MeticulousDevice } from '../../../classes/preparationDevice/meticulous/
 import { SanremoShotData } from '../../../classes/preparationDevice/sanremo/sanremoShotData';
 import { SanremoYOUDevice } from '../../../classes/preparationDevice/sanremo/sanremoYOUDevice';
 import { XeniaDevice } from '../../../classes/preparationDevice/xenia/xeniaDevice';
+import { Recipe } from '../../../classes/recipe/recipe';
+import { applyRecipeToBrew } from '../../../classes/recipe/recipeBrewMapping';
 import { Settings } from '../../../classes/settings/settings';
 import BREW_TRACKING from '../../../data/tracking/brewTracking';
 import { BeanOverlayDirective } from '../../../directive/bean-overlay.directive';
@@ -73,12 +76,14 @@ import { MillOverlayDirective } from '../../../directive/mill-overlay.directive'
 import { PreparationOverlayDirective } from '../../../directive/preparation-overlay.directive';
 import { PreparationToolOverlayDirective } from '../../../directive/preparation-tool-overlay.directive';
 import { PreventCharacterDirective } from '../../../directive/prevent-character.directive';
+import { RecipeOverlayDirective } from '../../../directive/recipe-overlay.directive';
 import { RemoveEmptyNumberDirective } from '../../../directive/remove-empty-number.directive';
 import { TransformDateDirective } from '../../../directive/transform-date';
 import { WaterOverlayDirective } from '../../../directive/water-overlay.directive';
 import { AppEventType } from '../../../enums/appEvent/appEvent';
 import { BREW_FUNCTION_PIPE_ENUM } from '../../../enums/brews/brewFunctionPipe';
 import { BREW_QUANTITY_TYPES_ENUM } from '../../../enums/brews/brewQuantityTypes';
+import { REFERENCE_GRAPH_TYPE } from '../../../enums/brews/referenceGraphType';
 import { MILL_FUNCTION_PIPE_ENUM } from '../../../enums/mills/millFunctionPipe';
 import { PREPARATION_STYLE_TYPE } from '../../../enums/preparations/preparationStyleTypes';
 import { IBean } from '../../../interfaces/bean/iBean';
@@ -105,11 +110,13 @@ import { UIBrewHelper } from '../../../services/uiBrewHelper';
 import { UIBrewStorage } from '../../../services/uiBrewStorage';
 import { UIExcel } from '../../../services/uiExcel';
 import { UIFileHelper } from '../../../services/uiFileHelper';
+import { UIGraphStorage } from '../../../services/uiGraphStorage.service';
 import { UIHelper } from '../../../services/uiHelper';
 import { UILog } from '../../../services/uiLog';
 import { UIMillStorage } from '../../../services/uiMillStorage';
 import { UIPreparationHelper } from '../../../services/uiPreparationHelper';
 import { UIPreparationStorage } from '../../../services/uiPreparationStorage';
+import { UIRecipeStorage } from '../../../services/uiRecipeStorage';
 import { UISettingsStorage } from '../../../services/uiSettingsStorage';
 import { UIToast } from '../../../services/uiToast';
 import { UIWaterStorage } from '../../../services/uiWaterStorage';
@@ -120,6 +127,11 @@ import { BrewBrewingGraphComponent } from '../brew-brewing-graph/brew-brewing-gr
 import { BrewBrewingPreparationDeviceComponent } from '../brew-brewing-preparation-device/brew-brewing-preparation-device.component';
 
 declare var cordova;
+
+/** Timer and BrewTimer components both expose setTime. */
+interface SettableTimer {
+  setTime(seconds: number, milliseconds: number): void;
+}
 
 @Component({
   selector: 'brew-brewing',
@@ -135,6 +147,7 @@ declare var cordova;
     TimerComponent,
     PreparationToolOverlayDirective,
     WaterOverlayDirective,
+    RecipeOverlayDirective,
     BrewBrewingPreparationDeviceComponent,
     BrewBrewingGraphComponent,
     BrewTimerComponent,
@@ -177,6 +190,8 @@ export class BrewBrewingComponent implements OnInit, AfterViewInit {
   private readonly uiMillStorage = inject(UIMillStorage);
   private readonly uiBeanStorage = inject(UIBeanStorage);
   private readonly uiWaterStorage = inject(UIWaterStorage);
+  private readonly uiRecipeStorage = inject(UIRecipeStorage);
+  private readonly uiGraphStorage = inject(UIGraphStorage);
   private readonly bleManager = inject(CoffeeBluetoothDevicesService);
   readonly uiHelper = inject(UIHelper);
   private readonly modalCtrl = inject(ModalController);
@@ -216,6 +231,7 @@ export class BrewBrewingComponent implements OnInit, AfterViewInit {
   @Input() public brewFlowPreset: BrewFlow;
 
   @Input() public beanPreset: Bean;
+  @Input() public recipePreset: Recipe;
 
   @Input() public loadSpecificLastPreparation: Preparation;
   @Input() public isEdit: boolean = false;
@@ -263,7 +279,13 @@ export class BrewBrewingComponent implements OnInit, AfterViewInit {
   public uiRefractometerConnected: boolean = false;
 
   constructor() {
-    addIcons({ globeOutline, download, expandOutline, analyticsOutline });
+    addIcons({
+      globeOutline,
+      download,
+      expandOutline,
+      analyticsOutline,
+      closeCircleOutline,
+    });
   }
 
   public openURL(_url) {
@@ -345,6 +367,9 @@ export class BrewBrewingComponent implements OnInit, AfterViewInit {
             }
           } else {
             await this.__loadLastBrew();
+          }
+          if (this.recipePreset) {
+            await this.__loadRecipe(this.recipePreset);
           }
         } else {
           await this._waiUntilGraphAndPreparationElementIsThere();
@@ -1820,11 +1845,160 @@ export class BrewBrewingComponent implements OnInit, AfterViewInit {
       this.data.bean_weight_in = brew.bean_weight_in;
     }
 
+    if (
+      (_template === false &&
+        checkData.default_last_coffee_parameters.recipe) ||
+      (_template === true && checkData.repeat_coffee_parameters.recipe)
+    ) {
+      const brewRecipe: Recipe = brew.recipe
+        ? this.uiRecipeStorage.getEntryByUUID(brew.recipe)
+        : undefined;
+      this.data.recipe =
+        brewRecipe && !brewRecipe.finished ? brewRecipe.config.uuid : '';
+    }
+
     this.data.flow_profile = '';
     this.data.reference_flow_profile = new ReferenceGraph();
 
     if (this.brewBrewingPreparationDeviceEl) {
       await this.brewBrewingPreparationDeviceEl.instancePreparationDevice(brew);
+    }
+  }
+
+  public async recipeChanged(_uuid: string): Promise<void> {
+    const recipe: Recipe = _uuid
+      ? this.uiRecipeStorage.getEntryByUUID(_uuid)
+      : undefined;
+    if (!recipe) {
+      return;
+    }
+    await this.__loadRecipe(recipe);
+    await this.uiToast.showInfoToast('RECIPE_SECTION.TOAST_APPLIED');
+  }
+
+  public clearRecipe(_event: Event): void {
+    _event.stopPropagation();
+    _event.preventDefault();
+    // Only the link is removed; the values the recipe filled in stay.
+    this.data.recipe = '';
+  }
+
+  /**
+   * Fills the brew with every parameter set on the recipe and links it.
+   * Linked entries (preparation, bean, mill, water, tools) are only taken
+   * over when they still exist and aren't archived.
+   */
+  private async __loadRecipe(_recipe: Recipe): Promise<void> {
+    const previous = {
+      method_of_preparation: this.data.method_of_preparation,
+      mill: this.data.mill,
+      water: this.data.water,
+    };
+    const recipePreparation: IPreparation = _recipe.method_of_preparation
+      ? this.uiPreparationStorage.getByUUID(_recipe.method_of_preparation)
+      : undefined;
+    const recipeBean: IBean = _recipe.bean
+      ? this.uiBeanStorage.getByUUID(_recipe.bean)
+      : undefined;
+
+    const written = applyRecipeToBrew(_recipe, this.data, {
+      includePreparation: !!recipePreparation && !recipePreparation.finished,
+      // A bean chosen by the caller (e.g. "brew this bean") wins.
+      includeBean: !this.beanPreset && !!recipeBean && !recipeBean.finished,
+    });
+
+    if (written.includes('mill')) {
+      const mill: IMill = this.uiMillStorage.getByUUID(this.data.mill);
+      if (!mill || mill.finished) {
+        this.data.mill = previous.mill;
+      }
+    }
+    if (written.includes('water')) {
+      const water = this.uiWaterStorage.getByUUID(this.data.water);
+      if (!water || water.finished) {
+        this.data.water = previous.water;
+      }
+    }
+
+    const preparationChanged =
+      this.data.method_of_preparation !== previous.method_of_preparation;
+    this.setChoosenPreparation();
+    this.setChoosenMill();
+
+    if (written.includes('method_of_preparation_tools') || preparationChanged) {
+      const activeToolIds = this.getActivePreparationTools().map(
+        (t) => t.config.uuid,
+      );
+      this.data.method_of_preparation_tools = (
+        this.data.method_of_preparation_tools ?? []
+      ).filter((id) => activeToolIds.includes(id));
+    }
+
+    if (written.includes('reference_flow_profile')) {
+      const ref = this.data.reference_flow_profile;
+      const referenceExists =
+        ref.type === REFERENCE_GRAPH_TYPE.GRAPH
+          ? !!this.uiGraphStorage.getEntryByUUID(ref.uuid)
+          : !!this.uiBrewStorage.getEntryByUUID(ref.uuid);
+      if (!referenceExists) {
+        this.data.reference_flow_profile = new ReferenceGraph();
+      }
+    }
+
+    this.data.recipe = _recipe.config.uuid;
+
+    // Fields can appear when the preparation changed: render them first.
+    this.checkChanges();
+    await sleep(250);
+    this.__setRecipeTimers(written);
+
+    if (preparationChanged) {
+      await this.brewBrewingGraphEl?.preparationChanged();
+      await this.brewBrewingPreparationDeviceEl?.instancePreparationDevice();
+    }
+    if (written.includes('reference_flow_profile')) {
+      await this.brewBrewingGraphEl?.applyReferenceFlowProfile();
+    }
+    this.checkChanges();
+  }
+
+  private __setRecipeTimers(_written: string[]): void {
+    const timers: Array<[string, SettableTimer, number, number]> = [
+      [
+        'brew_time',
+        this.timer,
+        this.data.brew_time,
+        this.data.brew_time_milliseconds,
+      ],
+      [
+        'mill_timer',
+        this.brewMillTimer,
+        this.data.mill_timer,
+        this.data.mill_timer_milliseconds,
+      ],
+      [
+        'brew_temperature_time',
+        this.brewTemperatureTime,
+        this.data.brew_temperature_time,
+        this.data.brew_temperature_time_milliseconds,
+      ],
+      [
+        'coffee_blooming_time',
+        this.brewCoffeeBloomingTime,
+        this.data.coffee_blooming_time,
+        this.data.coffee_blooming_time_milliseconds,
+      ],
+      [
+        'coffee_first_drip_time',
+        this.brewFirstDripTime,
+        this.data.coffee_first_drip_time,
+        this.data.coffee_first_drip_time_milliseconds,
+      ],
+    ];
+    for (const [field, timer, seconds, milliseconds] of timers) {
+      if (_written.includes(field) && timer) {
+        timer.setTime(seconds, milliseconds);
+      }
     }
   }
 

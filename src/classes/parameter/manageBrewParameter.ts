@@ -29,6 +29,7 @@ export class ManageBrewParameter implements IManageBrewParameter {
 
   public bean_weight_in: boolean;
   public vessel: boolean;
+  public recipe: boolean;
 
   constructor() {
     this.bean_type = true;
@@ -60,5 +61,6 @@ export class ManageBrewParameter implements IManageBrewParameter {
     this.water = false;
     this.bean_weight_in = false;
     this.vessel = false;
+    this.recipe = true;
   }
 }

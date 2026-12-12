@@ -44,6 +44,7 @@ import { Mill } from '../../../classes/mill/mill';
 import { Preparation } from '../../../classes/preparation/preparation';
 import { PreparationDeviceType } from '../../../classes/preparationDevice';
 import { XeniaDevice } from '../../../classes/preparationDevice/xenia/xeniaDevice';
+import { Recipe } from '../../../classes/recipe/recipe';
 import { Settings } from '../../../classes/settings/settings';
 import { BrewBrewingComponent } from '../../../components/brews/brew-brewing/brew-brewing.component';
 import { HeaderButtonComponent } from '../../../components/header/header-button.component';
@@ -143,6 +144,7 @@ export class BrewAddComponent implements OnInit, OnDestroy {
 
   @Input() public brew_flow_preset: BrewFlow;
   @Input() public bean_preset: Bean;
+  @Input() public recipe_preset: Recipe;
 
   @Input('loadSpecificLastPreparation')
   public loadSpecificLastPreparation: Preparation;

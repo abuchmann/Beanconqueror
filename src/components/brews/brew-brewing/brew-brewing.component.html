@@ -4,6 +4,23 @@
       <ion-item lines="none">
         <span class="ion-title ion-padding-top">{{"BREW_HEADER_BEFORE_BREW" | translate }}</span>
       </ion-item>
+      @if(settings.show_recipe_section && (settings | brewFieldVisiblePipe: [settings.manage_parameters.recipe,
+        choosenPreparation.manage_parameters.recipe,
+        choosenPreparation.use_custom_parameters])) {
+        <ion-item [style.order]="(settings | brewFieldOrderPipe: [settings.brew_order.before.recipe,
+          choosenPreparation.brew_order.before.recipe,
+          choosenPreparation.use_custom_parameters])" lines="inset">
+          <ion-select label-placement="stacked" label='{{"RECIPE_SECTION.RECIPE" | translate}}' [(ngModel)]="data.recipe"
+                      (ngModelChange)="recipeChanged($event)" recipe-overlay [show-finished]="false" [bean-id]="data.bean"
+                      placeholder="{{'RECIPE_SECTION.PLACE_HOLDER.CHOOSE_RECIPE' | translate}}">
+          </ion-select>
+          @if(data.recipe) {
+            <ion-button (click)="clearRecipe($event)" aria-label="Clear recipe" class="big-icon-only" fill="clear" slot="end">
+              <ion-icon aria-hidden="true" name="close-circle-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          }
+        </ion-item>
+      }
       @if((settings | brewFieldVisiblePipe: [settings.manage_parameters.grind_size,
         choosenPreparation.manage_parameters.grind_size,
         choosenPreparation.use_custom_parameters])) {

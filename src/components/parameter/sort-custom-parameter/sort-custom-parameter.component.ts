@@ -138,7 +138,12 @@ export class SortCustomParameterComponent implements OnInit {
         break;
     }
 
+    const showRecipe =
+      this.uiSettingsStorage.getSettings().show_recipe_section === true;
     for (const key in this.data.brew_order[_type]) {
+      if (key === 'recipe' && !showRecipe) {
+        continue;
+      }
       if (this.data.brew_order[_type].hasOwnProperty(key)) {
         initializeOrder.push({
           number: this.data.brew_order[_type][key],
